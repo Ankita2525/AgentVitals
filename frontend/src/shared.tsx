@@ -126,7 +126,7 @@ export const label = (s: string) =>
   })[s] || human(s);
 export const fmt = (n: number) => n.toLocaleString("en-US");
 export const url = (key: string) =>
-  "/evidence/" + encodeURIComponent(key) + ".json";
+  import.meta.env.BASE_URL + "evidence/" + encodeURIComponent(key) + ".json";
 export async function load<T>(key: string): Promise<T> {
   const r = await fetch(url(key));
   if (!r.ok) throw Error("Missing evidence file");

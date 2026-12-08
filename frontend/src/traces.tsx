@@ -3,6 +3,7 @@ import {
   type Data,
   type Row,
   type Go,
+  url,
   type Finding,
   Evidence,
   Grid,
@@ -733,7 +734,7 @@ export function Regressions({ d, initial }: { d: Data; initial: string }) {
                   />
                   <p>
                     Source ·{" "}
-                    <a href={"/evidence/" + id + ".json"} download>
+                    <a href={url(id)} download>
                       {c.source}
                     </a>
                   </p>
