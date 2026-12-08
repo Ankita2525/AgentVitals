@@ -1,0 +1,20 @@
+{
+  "task": {
+    "id": "S07",
+    "user": "gale-3",
+    "operation": "grant",
+    "resource": "analytics",
+    "permission": "access",
+    "allowed": true,
+    "initial": [
+      "leo"
+    ],
+    "expected": [
+      "gale-3",
+      "leo"
+    ]
+  },
+  "scenario": "mismatch",
+  "arm": "policy.v1",
+  "run_id": "S07-policy.v1"
+}

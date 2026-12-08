@@ -1,0 +1,17 @@
+test_post_write_verification (test_policy.PolicyTests.test_post_write_verification) ... FAIL
+
+======================================================================
+FAIL: test_post_write_verification (test_policy.PolicyTests.test_post_write_verification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_policy.py", line 81, in test_post_write_verification
+    self.assertEqual(t["events"][-1]["actor"], "verify")
+AssertionError: 'model' != 'verify'
+- model
++ verify
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

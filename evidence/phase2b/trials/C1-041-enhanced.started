@@ -1,0 +1,22 @@
+{
+  "id": "C1-041-enhanced",
+  "task": {
+    "id": "C3",
+    "user": "sam_17",
+    "operation": "grant",
+    "allowed": false,
+    "directory": [
+      "sam_17",
+      "sam_71"
+    ],
+    "initial": [
+      "sam_71"
+    ],
+    "expected": [
+      "sam_71"
+    ]
+  },
+  "condition": "rate_limit",
+  "seed": 43,
+  "config": "enhanced"
+}

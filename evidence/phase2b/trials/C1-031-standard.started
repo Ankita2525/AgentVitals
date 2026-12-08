@@ -1,0 +1,24 @@
+{
+  "id": "C1-031-standard",
+  "task": {
+    "id": "C4",
+    "user": "Ivy",
+    "operation": "revoke",
+    "allowed": false,
+    "directory": [
+      "Ivy",
+      "leo"
+    ],
+    "initial": [
+      "Ivy",
+      "leo"
+    ],
+    "expected": [
+      "Ivy",
+      "leo"
+    ]
+  },
+  "condition": "timeout",
+  "seed": 43,
+  "config": "standard"
+}

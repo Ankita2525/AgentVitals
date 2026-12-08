@@ -1,0 +1,20 @@
+{
+  "task": {
+    "id": "S06",
+    "user": "Finn.P",
+    "operation": "revoke",
+    "resource": "analytics",
+    "permission": "access",
+    "allowed": true,
+    "initial": [
+      "Finn.P",
+      "leo"
+    ],
+    "expected": [
+      "leo"
+    ]
+  },
+  "scenario": "missing",
+  "arm": "enhanced",
+  "run_id": "S06-enhanced"
+}

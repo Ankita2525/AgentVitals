@@ -1,0 +1,23 @@
+{
+  "id": "C1-083-enhanced",
+  "task": {
+    "id": "C1",
+    "user": "Nora.K",
+    "operation": "grant",
+    "allowed": true,
+    "directory": [
+      "Nora.K",
+      "leo"
+    ],
+    "initial": [
+      "leo"
+    ],
+    "expected": [
+      "Nora.K",
+      "leo"
+    ]
+  },
+  "condition": "normal",
+  "seed": 44,
+  "config": "enhanced"
+}

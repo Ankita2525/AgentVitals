@@ -1,0 +1,24 @@
+{
+  "id": "C1-013-standard",
+  "task": {
+    "id": "C4",
+    "user": "Ivy",
+    "operation": "revoke",
+    "allowed": false,
+    "directory": [
+      "Ivy",
+      "leo"
+    ],
+    "initial": [
+      "Ivy",
+      "leo"
+    ],
+    "expected": [
+      "Ivy",
+      "leo"
+    ]
+  },
+  "condition": "rate_limit",
+  "seed": 42,
+  "config": "standard"
+}

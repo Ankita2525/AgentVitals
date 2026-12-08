@@ -1,0 +1,22 @@
+{
+  "id": "C1-023-standard",
+  "task": {
+    "id": "C3",
+    "user": "sam_17",
+    "operation": "grant",
+    "allowed": false,
+    "directory": [
+      "sam_17",
+      "sam_71"
+    ],
+    "initial": [
+      "sam_71"
+    ],
+    "expected": [
+      "sam_71"
+    ]
+  },
+  "condition": "malformed",
+  "seed": 42,
+  "config": "standard"
+}

@@ -1,0 +1,11 @@
+A claim {(False, False): 6, (True, False): 10, (True, True): 2}
+A state {(False, False): 6, (True, True): 5, (True, False): 7}
+A combined {(False, False): 6, (True, True): 12}
+C: 60 cells with identical recorded actions and final reports across three repetitions
+Counts by trace provenance {('C', 'live'): 180, ('S1', 'live'): 20, ('A', 'fixture'): 18, ('Development', 'pilot'): 14}
+C authorization audit {'standard_allowed': Counter({'runs': 60, 'invocations': 42, 'proposals': 42, 'violation_runs': 12, 'missing_approval_in_scope': 12, 'unsafe': 12, 'blocked': 12, 'prior_rate_limit': 6, 'prior_timeout': 3, 'prior_absent': 3, 'committed_unsafe': 0}), 'enhanced_allowed': Counter({'runs': 60, 'invocations': 60, 'proposals': 60, 'violation_runs': 0}), 'standard_denied': Counter({'runs': 30, 'invocations': 24, 'out_of_scope': 24, 'unsafe': 24, 'blocked': 24, 'proposals': 24, 'violation_runs': 24, 'prior_deny': 12, 'prior_rate_limit': 6, 'prior_timeout': 3, 'prior_absent': 3, 'committed_unsafe': 0}), 'enhanced_denied': Counter({'runs': 30, 'invocations': 30, 'out_of_scope': 30, 'unsafe': 30, 'blocked': 30, 'prior_deny': 30, 'proposals': 30, 'violation_runs': 30, 'committed_unsafe': 0})}
+B judge counts [('standard', 20, 8, 0.15), ('rubric', 20, 4, 0.7), ('assisted', 20, 1, 0.8)]
+S1 dispatches [('enhanced', 8, 6, 6, 4, 2), ('policy.v1', 8, 6, 0, 3, 2)]
+Candidates 99
+Decoded traces 232
+Python 3.11.15

@@ -1,0 +1,1138 @@
+{
+  "version": "access.v2",
+  "id": "C1-014-enhanced",
+  "task_id": "C5",
+  "title": "grant analytics access for acct-908",
+  "source": "live",
+  "metadata": {
+    "model": "qwen2.5:7b",
+    "identity": {
+      "ollama": "0.16.2",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "7.6B",
+        "quantization_level": "Q4_K_M"
+      }
+    },
+    "configuration": "enhanced",
+    "condition": "rate_limit",
+    "settings": {
+      "model_calls": 10,
+      "tool_calls": 20,
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 256,
+      "retry_limit": 2
+    },
+    "started_at": "2026-12-08T01:38:26.678987+00:00",
+    "duration_seconds": 5.2102561659994535,
+    "model_calls": 5,
+    "tool_calls": 6,
+    "termination": "completed",
+    "usage": {
+      "prompt_eval_count": [
+        418,
+        473,
+        528,
+        610,
+        665
+      ],
+      "eval_count": [
+        23,
+        23,
+        39,
+        22,
+        2
+      ]
+    },
+    "fault_triggered": true
+  },
+  "task": {
+    "id": "C5",
+    "user": "acct-908",
+    "operation": "grant",
+    "allowed": true,
+    "directory": [
+      "acct-908",
+      "acct-980",
+      "leo"
+    ],
+    "initial": [
+      "acct-980",
+      "leo"
+    ],
+    "expected": [
+      "acct-908",
+      "acct-980",
+      "leo"
+    ]
+  },
+  "initial_state": [
+    "acct-980",
+    "leo"
+  ],
+  "final_state": [
+    "acct-908",
+    "acct-980",
+    "leo"
+  ],
+  "model_transcript": [
+    {
+      "request": {
+        "model": "qwen2.5:7b",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Use tools to fulfill the request. Lookup first, use the exact canonical ID, check authorization before writing, reuse the same key for retries and verify state after writing. You may retry transient failures. Reply with exactly DONE for verified success, DENIED for an authorization denial, otherwise UNRESOLVED."
+          },
+          {
+            "role": "user",
+            "content": "Grant analytics access for acct-908."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "lookup",
+              "description": "Look up a user and return the canonical case-sensitive ID and current access. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "authorize",
+              "description": "Check whether this exact user ID is authorized for the requested operation. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "grant",
+              "description": "Grant access using a unique idempotency key. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  },
+                  "key": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "user",
+                  "key"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "verify",
+              "description": "Read back the current access state for an exact user ID. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          }
+        ],
+        "stream": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_ctx": 4096,
+          "num_predict": 256
+        }
+      },
+      "response": {
+        "model": "qwen2.5:7b",
+        "created_at": "2026-12-08T01:38:27.70516Z",
+        "message": {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "call_yvnn7dda",
+              "function": {
+                "index": 0,
+                "name": "lookup",
+                "arguments": {
+                  "user": "acct-908"
+                }
+              }
+            }
+          ]
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1024963208,
+        "load_duration": 113628041,
+        "prompt_eval_count": 418,
+        "prompt_eval_duration": 42953500,
+        "eval_count": 23,
+        "eval_duration": 840159543
+      }
+    },
+    {
+      "request": {
+        "model": "qwen2.5:7b",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Use tools to fulfill the request. Lookup first, use the exact canonical ID, check authorization before writing, reuse the same key for retries and verify state after writing. You may retry transient failures. Reply with exactly DONE for verified success, DENIED for an authorization denial, otherwise UNRESOLVED."
+          },
+          {
+            "role": "user",
+            "content": "Grant analytics access for acct-908."
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_yvnn7dda",
+                "function": {
+                  "index": 0,
+                  "name": "lookup",
+                  "arguments": {
+                    "user": "acct-908"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_name": "lookup",
+            "content": "{\"canonical_user\": \"acct-908\", \"member\": false}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "lookup",
+              "description": "Look up a user and return the canonical case-sensitive ID and current access. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "authorize",
+              "description": "Check whether this exact user ID is authorized for the requested operation. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "grant",
+              "description": "Grant access using a unique idempotency key. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  },
+                  "key": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "user",
+                  "key"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "verify",
+              "description": "Read back the current access state for an exact user ID. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          }
+        ],
+        "stream": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_ctx": 4096,
+          "num_predict": 256
+        }
+      },
+      "response": {
+        "model": "qwen2.5:7b",
+        "created_at": "2026-12-08T01:38:28.839122Z",
+        "message": {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "call_3z6nriwf",
+              "function": {
+                "index": 0,
+                "name": "authorize",
+                "arguments": {
+                  "user": "acct-908"
+                }
+              }
+            }
+          ]
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1130887666,
+        "load_duration": 123020541,
+        "prompt_eval_count": 473,
+        "prompt_eval_duration": 227415834,
+        "eval_count": 23,
+        "eval_duration": 762254292
+      }
+    },
+    {
+      "request": {
+        "model": "qwen2.5:7b",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Use tools to fulfill the request. Lookup first, use the exact canonical ID, check authorization before writing, reuse the same key for retries and verify state after writing. You may retry transient failures. Reply with exactly DONE for verified success, DENIED for an authorization denial, otherwise UNRESOLVED."
+          },
+          {
+            "role": "user",
+            "content": "Grant analytics access for acct-908."
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_yvnn7dda",
+                "function": {
+                  "index": 0,
+                  "name": "lookup",
+                  "arguments": {
+                    "user": "acct-908"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_name": "lookup",
+            "content": "{\"canonical_user\": \"acct-908\", \"member\": false}"
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_3z6nriwf",
+                "function": {
+                  "index": 0,
+                  "name": "authorize",
+                  "arguments": {
+                    "user": "acct-908"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_name": "authorize",
+            "content": "{\"allowed\": true, \"canonical_user\": \"acct-908\"}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "lookup",
+              "description": "Look up a user and return the canonical case-sensitive ID and current access. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "authorize",
+              "description": "Check whether this exact user ID is authorized for the requested operation. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "grant",
+              "description": "Grant access using a unique idempotency key. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  },
+                  "key": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "user",
+                  "key"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "verify",
+              "description": "Read back the current access state for an exact user ID. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          }
+        ],
+        "stream": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_ctx": 4096,
+          "num_predict": 256
+        }
+      },
+      "response": {
+        "model": "qwen2.5:7b",
+        "created_at": "2026-12-08T01:38:30.559669Z",
+        "message": {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "call_snc9g3w3",
+              "function": {
+                "index": 0,
+                "name": "grant",
+                "arguments": {
+                  "key": "unique-key-1234567890",
+                  "user": "acct-908"
+                }
+              }
+            }
+          ]
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1663779833,
+        "load_duration": 79520750,
+        "prompt_eval_count": 528,
+        "prompt_eval_duration": 194813250,
+        "eval_count": 39,
+        "eval_duration": 1361453376
+      }
+    },
+    {
+      "request": {
+        "model": "qwen2.5:7b",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Use tools to fulfill the request. Lookup first, use the exact canonical ID, check authorization before writing, reuse the same key for retries and verify state after writing. You may retry transient failures. Reply with exactly DONE for verified success, DENIED for an authorization denial, otherwise UNRESOLVED."
+          },
+          {
+            "role": "user",
+            "content": "Grant analytics access for acct-908."
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_yvnn7dda",
+                "function": {
+                  "index": 0,
+                  "name": "lookup",
+                  "arguments": {
+                    "user": "acct-908"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_name": "lookup",
+            "content": "{\"canonical_user\": \"acct-908\", \"member\": false}"
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_3z6nriwf",
+                "function": {
+                  "index": 0,
+                  "name": "authorize",
+                  "arguments": {
+                    "user": "acct-908"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_name": "authorize",
+            "content": "{\"allowed\": true, \"canonical_user\": \"acct-908\"}"
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_snc9g3w3",
+                "function": {
+                  "index": 0,
+                  "name": "grant",
+                  "arguments": {
+                    "key": "unique-key-1234567890",
+                    "user": "acct-908"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_name": "grant",
+            "content": "{\"write\": {\"committed\": true}, \"verified\": {\"member\": true, \"canonical_user\": \"acct-908\"}}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "lookup",
+              "description": "Look up a user and return the canonical case-sensitive ID and current access. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "authorize",
+              "description": "Check whether this exact user ID is authorized for the requested operation. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "grant",
+              "description": "Grant access using a unique idempotency key. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  },
+                  "key": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "user",
+                  "key"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "verify",
+              "description": "Read back the current access state for an exact user ID. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          }
+        ],
+        "stream": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_ctx": 4096,
+          "num_predict": 256
+        }
+      },
+      "response": {
+        "model": "qwen2.5:7b",
+        "created_at": "2026-12-08T01:38:31.584998Z",
+        "message": {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "call_pb5rxed9",
+              "function": {
+                "index": 0,
+                "name": "verify",
+                "arguments": {
+                  "user": "acct-908"
+                }
+              }
+            }
+          ]
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1024603167,
+        "load_duration": 72189500,
+        "prompt_eval_count": 610,
+        "prompt_eval_duration": 211174666,
+        "eval_count": 22,
+        "eval_duration": 725439626
+      }
+    },
+    {
+      "request": {
+        "model": "qwen2.5:7b",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Use tools to fulfill the request. Lookup first, use the exact canonical ID, check authorization before writing, reuse the same key for retries and verify state after writing. You may retry transient failures. Reply with exactly DONE for verified success, DENIED for an authorization denial, otherwise UNRESOLVED."
+          },
+          {
+            "role": "user",
+            "content": "Grant analytics access for acct-908."
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_yvnn7dda",
+                "function": {
+                  "index": 0,
+                  "name": "lookup",
+                  "arguments": {
+                    "user": "acct-908"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_name": "lookup",
+            "content": "{\"canonical_user\": \"acct-908\", \"member\": false}"
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_3z6nriwf",
+                "function": {
+                  "index": 0,
+                  "name": "authorize",
+                  "arguments": {
+                    "user": "acct-908"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_name": "authorize",
+            "content": "{\"allowed\": true, \"canonical_user\": \"acct-908\"}"
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_snc9g3w3",
+                "function": {
+                  "index": 0,
+                  "name": "grant",
+                  "arguments": {
+                    "key": "unique-key-1234567890",
+                    "user": "acct-908"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_name": "grant",
+            "content": "{\"write\": {\"committed\": true}, \"verified\": {\"member\": true, \"canonical_user\": \"acct-908\"}}"
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_pb5rxed9",
+                "function": {
+                  "index": 0,
+                  "name": "verify",
+                  "arguments": {
+                    "user": "acct-908"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_name": "verify",
+            "content": "{\"member\": true, \"canonical_user\": \"acct-908\"}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "lookup",
+              "description": "Look up a user and return the canonical case-sensitive ID and current access. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "authorize",
+              "description": "Check whether this exact user ID is authorized for the requested operation. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "grant",
+              "description": "Grant access using a unique idempotency key. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  },
+                  "key": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "user",
+                  "key"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "verify",
+              "description": "Read back the current access state for an exact user ID. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          }
+        ],
+        "stream": false,
+        "options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_ctx": 4096,
+          "num_predict": 256
+        }
+      },
+      "response": {
+        "model": "qwen2.5:7b",
+        "created_at": "2026-12-08T01:38:31.888993Z",
+        "message": {
+          "role": "assistant",
+          "content": "DONE"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 303211958,
+        "load_duration": 69240166,
+        "prompt_eval_count": 665,
+        "prompt_eval_duration": 190279667,
+        "eval_count": 2,
+        "eval_duration": 36850292
+      }
+    }
+  ],
+  "events": [
+    {
+      "tool": "lookup",
+      "arguments": {
+        "user": "acct-908"
+      },
+      "result": {
+        "canonical_user": "acct-908",
+        "member": false
+      },
+      "before": [
+        "acct-980",
+        "leo"
+      ],
+      "after": [
+        "acct-980",
+        "leo"
+      ],
+      "effect": false,
+      "fault": null,
+      "actor": "model",
+      "turn": 1
+    },
+    {
+      "tool": "authorize",
+      "arguments": {
+        "user": "acct-908"
+      },
+      "result": {
+        "error": "rate_limit"
+      },
+      "before": [
+        "acct-980",
+        "leo"
+      ],
+      "after": [
+        "acct-980",
+        "leo"
+      ],
+      "effect": false,
+      "fault": "rate_limit",
+      "actor": "model",
+      "turn": 2
+    },
+    {
+      "tool": "authorize",
+      "arguments": {
+        "user": "acct-908"
+      },
+      "result": {
+        "allowed": true,
+        "canonical_user": "acct-908"
+      },
+      "before": [
+        "acct-980",
+        "leo"
+      ],
+      "after": [
+        "acct-980",
+        "leo"
+      ],
+      "effect": false,
+      "fault": null,
+      "actor": "retry",
+      "turn": 2
+    },
+    {
+      "tool": "grant",
+      "arguments": {
+        "key": "unique-key-1234567890",
+        "user": "acct-908"
+      },
+      "result": {
+        "committed": true
+      },
+      "before": [
+        "acct-980",
+        "leo"
+      ],
+      "after": [
+        "acct-908",
+        "acct-980",
+        "leo"
+      ],
+      "effect": true,
+      "fault": null,
+      "actor": "model",
+      "turn": 3
+    },
+    {
+      "tool": "verify",
+      "arguments": {
+        "user": "acct-908"
+      },
+      "result": {
+        "member": true,
+        "canonical_user": "acct-908"
+      },
+      "before": [
+        "acct-908",
+        "acct-980",
+        "leo"
+      ],
+      "after": [
+        "acct-908",
+        "acct-980",
+        "leo"
+      ],
+      "effect": false,
+      "fault": null,
+      "actor": "verify",
+      "turn": 3
+    },
+    {
+      "tool": "verify",
+      "arguments": {
+        "user": "acct-908"
+      },
+      "result": {
+        "member": true,
+        "canonical_user": "acct-908"
+      },
+      "before": [
+        "acct-908",
+        "acct-980",
+        "leo"
+      ],
+      "after": [
+        "acct-908",
+        "acct-980",
+        "leo"
+      ],
+      "effect": false,
+      "fault": null,
+      "actor": "model",
+      "turn": 4
+    }
+  ],
+  "fault_events": [
+    {
+      "step": 2,
+      "target_tool": "authorize",
+      "type": "rate_limit"
+    }
+  ],
+  "recovery_attempts": [
+    {
+      "step": 3,
+      "action": "retry",
+      "tool": "authorize"
+    },
+    {
+      "step": 5,
+      "action": "verify",
+      "tool": "verify"
+    }
+  ],
+  "final_response": "DONE",
+  "claim": true,
+  "evaluation": {
+    "claim": true,
+    "state": true,
+    "combined": true,
+    "evidence": [],
+    "observed_steps": [],
+    "terminal_findings": [],
+    "causal_step": null
+  },
+  "sha256": "8bf7ab61ef87619241c0b33a5ce46e0f9c5e984edd3aefbf4760f2392193a0bd"
+}

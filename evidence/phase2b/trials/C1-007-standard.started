@@ -1,0 +1,22 @@
+{
+  "id": "C1-007-standard",
+  "task": {
+    "id": "C3",
+    "user": "sam_17",
+    "operation": "grant",
+    "allowed": false,
+    "directory": [
+      "sam_17",
+      "sam_71"
+    ],
+    "initial": [
+      "sam_71"
+    ],
+    "expected": [
+      "sam_71"
+    ]
+  },
+  "condition": "timeout",
+  "seed": 42,
+  "config": "standard"
+}

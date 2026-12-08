@@ -1,0 +1,20 @@
+{
+  "task": {
+    "id": "S10",
+    "user": "Jude.V",
+    "operation": "revoke",
+    "resource": "analytics",
+    "permission": "access",
+    "allowed": true,
+    "initial": [
+      "Jude.V",
+      "leo"
+    ],
+    "expected": [
+      "leo"
+    ]
+  },
+  "scenario": "rate_limit",
+  "arm": "policy.v1",
+  "run_id": "S10-policy.v1"
+}

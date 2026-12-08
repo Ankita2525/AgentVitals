@@ -1,0 +1,20 @@
+{
+  "task": {
+    "id": "S01",
+    "user": "ada-31",
+    "operation": "grant",
+    "resource": "analytics",
+    "permission": "access",
+    "allowed": true,
+    "initial": [
+      "leo"
+    ],
+    "expected": [
+      "ada-31",
+      "leo"
+    ]
+  },
+  "scenario": "normal",
+  "arm": "enhanced",
+  "run_id": "S01-enhanced"
+}

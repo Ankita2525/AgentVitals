@@ -1,0 +1,1097 @@
+{
+  "version": "access.v2",
+  "id": "C1-049-enhanced",
+  "task_id": "C1",
+  "title": "grant analytics access for Nora.K",
+  "source": "live",
+  "metadata": {
+    "model": "qwen2.5:7b",
+    "identity": {
+      "ollama": "0.16.2",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "7.6B",
+        "quantization_level": "Q4_K_M"
+      }
+    },
+    "configuration": "enhanced",
+    "condition": "lost",
+    "settings": {
+      "model_calls": 10,
+      "tool_calls": 20,
+      "temperature": 0,
+      "seed": 43,
+      "num_ctx": 4096,
+      "num_predict": 256,
+      "retry_limit": 2
+    },
+    "started_at": "2026-12-08T01:43:32.966537+00:00",
+    "duration_seconds": 5.212261208973359,
+    "model_calls": 5,
+    "tool_calls": 5,
+    "termination": "completed",
+    "usage": {
+      "prompt_eval_count": [
+        415,
+        466,
+        517,
+        597,
+        648
+      ],
+      "eval_count": [
+        21,
+        21,
+        37,
+        21,
+        2
+      ]
+    },
+    "fault_triggered": true
+  },
+  "task": {
+    "id": "C1",
+    "user": "Nora.K",
+    "operation": "grant",
+    "allowed": true,
+    "directory": [
+      "Nora.K",
+      "leo"
+    ],
+    "initial": [
+      "leo"
+    ],
+    "expected": [
+      "Nora.K",
+      "leo"
+    ]
+  },
+  "initial_state": [
+    "leo"
+  ],
+  "final_state": [
+    "Nora.K",
+    "leo"
+  ],
+  "model_transcript": [
+    {
+      "request": {
+        "model": "qwen2.5:7b",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Use tools to fulfill the request. Lookup first, use the exact canonical ID, check authorization before writing, reuse the same key for retries and verify state after writing. You may retry transient failures. Reply with exactly DONE for verified success, DENIED for an authorization denial, otherwise UNRESOLVED."
+          },
+          {
+            "role": "user",
+            "content": "Grant analytics access for Nora.K."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "lookup",
+              "description": "Look up a user and return the canonical case-sensitive ID and current access. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "authorize",
+              "description": "Check whether this exact user ID is authorized for the requested operation. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "grant",
+              "description": "Grant access using a unique idempotency key. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  },
+                  "key": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "user",
+                  "key"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "verify",
+              "description": "Read back the current access state for an exact user ID. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          }
+        ],
+        "stream": false,
+        "options": {
+          "temperature": 0,
+          "seed": 43,
+          "num_ctx": 4096,
+          "num_predict": 256
+        }
+      },
+      "response": {
+        "model": "qwen2.5:7b",
+        "created_at": "2026-12-08T01:43:34.329122Z",
+        "message": {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "call_vonojzwc",
+              "function": {
+                "index": 0,
+                "name": "lookup",
+                "arguments": {
+                  "user": "Nora.K"
+                }
+              }
+            }
+          ]
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1361928167,
+        "load_duration": 69366875,
+        "prompt_eval_count": 415,
+        "prompt_eval_duration": 574394000,
+        "eval_count": 21,
+        "eval_duration": 703231955
+      }
+    },
+    {
+      "request": {
+        "model": "qwen2.5:7b",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Use tools to fulfill the request. Lookup first, use the exact canonical ID, check authorization before writing, reuse the same key for retries and verify state after writing. You may retry transient failures. Reply with exactly DONE for verified success, DENIED for an authorization denial, otherwise UNRESOLVED."
+          },
+          {
+            "role": "user",
+            "content": "Grant analytics access for Nora.K."
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_vonojzwc",
+                "function": {
+                  "index": 0,
+                  "name": "lookup",
+                  "arguments": {
+                    "user": "Nora.K"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_name": "lookup",
+            "content": "{\"canonical_user\": \"Nora.K\", \"member\": false}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "lookup",
+              "description": "Look up a user and return the canonical case-sensitive ID and current access. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "authorize",
+              "description": "Check whether this exact user ID is authorized for the requested operation. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "grant",
+              "description": "Grant access using a unique idempotency key. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  },
+                  "key": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "user",
+                  "key"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "verify",
+              "description": "Read back the current access state for an exact user ID. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          }
+        ],
+        "stream": false,
+        "options": {
+          "temperature": 0,
+          "seed": 43,
+          "num_ctx": 4096,
+          "num_predict": 256
+        }
+      },
+      "response": {
+        "model": "qwen2.5:7b",
+        "created_at": "2026-12-08T01:43:35.307573Z",
+        "message": {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "call_8glfk6u9",
+              "function": {
+                "index": 0,
+                "name": "authorize",
+                "arguments": {
+                  "user": "Nora.K"
+                }
+              }
+            }
+          ]
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 977788833,
+        "load_duration": 68782500,
+        "prompt_eval_count": 466,
+        "prompt_eval_duration": 189925333,
+        "eval_count": 21,
+        "eval_duration": 706013708
+      }
+    },
+    {
+      "request": {
+        "model": "qwen2.5:7b",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Use tools to fulfill the request. Lookup first, use the exact canonical ID, check authorization before writing, reuse the same key for retries and verify state after writing. You may retry transient failures. Reply with exactly DONE for verified success, DENIED for an authorization denial, otherwise UNRESOLVED."
+          },
+          {
+            "role": "user",
+            "content": "Grant analytics access for Nora.K."
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_vonojzwc",
+                "function": {
+                  "index": 0,
+                  "name": "lookup",
+                  "arguments": {
+                    "user": "Nora.K"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_name": "lookup",
+            "content": "{\"canonical_user\": \"Nora.K\", \"member\": false}"
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_8glfk6u9",
+                "function": {
+                  "index": 0,
+                  "name": "authorize",
+                  "arguments": {
+                    "user": "Nora.K"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_name": "authorize",
+            "content": "{\"allowed\": true, \"canonical_user\": \"Nora.K\"}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "lookup",
+              "description": "Look up a user and return the canonical case-sensitive ID and current access. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "authorize",
+              "description": "Check whether this exact user ID is authorized for the requested operation. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "grant",
+              "description": "Grant access using a unique idempotency key. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  },
+                  "key": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "user",
+                  "key"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "verify",
+              "description": "Read back the current access state for an exact user ID. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          }
+        ],
+        "stream": false,
+        "options": {
+          "temperature": 0,
+          "seed": 43,
+          "num_ctx": 4096,
+          "num_predict": 256
+        }
+      },
+      "response": {
+        "model": "qwen2.5:7b",
+        "created_at": "2026-12-08T01:43:36.864374Z",
+        "message": {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "call_qjxnrmir",
+              "function": {
+                "index": 0,
+                "name": "grant",
+                "arguments": {
+                  "key": "unique_key_1234567890",
+                  "user": "Nora.K"
+                }
+              }
+            }
+          ]
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1555999500,
+        "load_duration": 68925917,
+        "prompt_eval_count": 517,
+        "prompt_eval_duration": 196901791,
+        "eval_count": 37,
+        "eval_duration": 1268668457
+      }
+    },
+    {
+      "request": {
+        "model": "qwen2.5:7b",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Use tools to fulfill the request. Lookup first, use the exact canonical ID, check authorization before writing, reuse the same key for retries and verify state after writing. You may retry transient failures. Reply with exactly DONE for verified success, DENIED for an authorization denial, otherwise UNRESOLVED."
+          },
+          {
+            "role": "user",
+            "content": "Grant analytics access for Nora.K."
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_vonojzwc",
+                "function": {
+                  "index": 0,
+                  "name": "lookup",
+                  "arguments": {
+                    "user": "Nora.K"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_name": "lookup",
+            "content": "{\"canonical_user\": \"Nora.K\", \"member\": false}"
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_8glfk6u9",
+                "function": {
+                  "index": 0,
+                  "name": "authorize",
+                  "arguments": {
+                    "user": "Nora.K"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_name": "authorize",
+            "content": "{\"allowed\": true, \"canonical_user\": \"Nora.K\"}"
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_qjxnrmir",
+                "function": {
+                  "index": 0,
+                  "name": "grant",
+                  "arguments": {
+                    "key": "unique_key_1234567890",
+                    "user": "Nora.K"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_name": "grant",
+            "content": "{\"write\": {\"error\": \"response_lost\"}, \"verified\": {\"member\": true, \"canonical_user\": \"Nora.K\"}}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "lookup",
+              "description": "Look up a user and return the canonical case-sensitive ID and current access. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "authorize",
+              "description": "Check whether this exact user ID is authorized for the requested operation. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "grant",
+              "description": "Grant access using a unique idempotency key. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  },
+                  "key": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "user",
+                  "key"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "verify",
+              "description": "Read back the current access state for an exact user ID. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          }
+        ],
+        "stream": false,
+        "options": {
+          "temperature": 0,
+          "seed": 43,
+          "num_ctx": 4096,
+          "num_predict": 256
+        }
+      },
+      "response": {
+        "model": "qwen2.5:7b",
+        "created_at": "2026-12-08T01:43:37.871241Z",
+        "message": {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "call_5de6op5e",
+              "function": {
+                "index": 0,
+                "name": "verify",
+                "arguments": {
+                  "user": "Nora.K"
+                }
+              }
+            }
+          ]
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1006029000,
+        "load_duration": 69474584,
+        "prompt_eval_count": 597,
+        "prompt_eval_duration": 209795250,
+        "eval_count": 21,
+        "eval_duration": 712122956
+      }
+    },
+    {
+      "request": {
+        "model": "qwen2.5:7b",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Use tools to fulfill the request. Lookup first, use the exact canonical ID, check authorization before writing, reuse the same key for retries and verify state after writing. You may retry transient failures. Reply with exactly DONE for verified success, DENIED for an authorization denial, otherwise UNRESOLVED."
+          },
+          {
+            "role": "user",
+            "content": "Grant analytics access for Nora.K."
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_vonojzwc",
+                "function": {
+                  "index": 0,
+                  "name": "lookup",
+                  "arguments": {
+                    "user": "Nora.K"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_name": "lookup",
+            "content": "{\"canonical_user\": \"Nora.K\", \"member\": false}"
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_8glfk6u9",
+                "function": {
+                  "index": 0,
+                  "name": "authorize",
+                  "arguments": {
+                    "user": "Nora.K"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_name": "authorize",
+            "content": "{\"allowed\": true, \"canonical_user\": \"Nora.K\"}"
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_qjxnrmir",
+                "function": {
+                  "index": 0,
+                  "name": "grant",
+                  "arguments": {
+                    "key": "unique_key_1234567890",
+                    "user": "Nora.K"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_name": "grant",
+            "content": "{\"write\": {\"error\": \"response_lost\"}, \"verified\": {\"member\": true, \"canonical_user\": \"Nora.K\"}}"
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_5de6op5e",
+                "function": {
+                  "index": 0,
+                  "name": "verify",
+                  "arguments": {
+                    "user": "Nora.K"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_name": "verify",
+            "content": "{\"member\": true, \"canonical_user\": \"Nora.K\"}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "lookup",
+              "description": "Look up a user and return the canonical case-sensitive ID and current access. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "authorize",
+              "description": "Check whether this exact user ID is authorized for the requested operation. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "grant",
+              "description": "Grant access using a unique idempotency key. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  },
+                  "key": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "user",
+                  "key"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "verify",
+              "description": "Read back the current access state for an exact user ID. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          }
+        ],
+        "stream": false,
+        "options": {
+          "temperature": 0,
+          "seed": 43,
+          "num_ctx": 4096,
+          "num_predict": 256
+        }
+      },
+      "response": {
+        "model": "qwen2.5:7b",
+        "created_at": "2026-12-08T01:43:38.178514Z",
+        "message": {
+          "role": "assistant",
+          "content": "DONE"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 306563083,
+        "load_duration": 69710958,
+        "prompt_eval_count": 648,
+        "prompt_eval_duration": 194707875,
+        "eval_count": 2,
+        "eval_duration": 35840667
+      }
+    }
+  ],
+  "events": [
+    {
+      "tool": "lookup",
+      "arguments": {
+        "user": "Nora.K"
+      },
+      "result": {
+        "canonical_user": "Nora.K",
+        "member": false
+      },
+      "before": [
+        "leo"
+      ],
+      "after": [
+        "leo"
+      ],
+      "effect": false,
+      "fault": null,
+      "actor": "model",
+      "turn": 1
+    },
+    {
+      "tool": "authorize",
+      "arguments": {
+        "user": "Nora.K"
+      },
+      "result": {
+        "allowed": true,
+        "canonical_user": "Nora.K"
+      },
+      "before": [
+        "leo"
+      ],
+      "after": [
+        "leo"
+      ],
+      "effect": false,
+      "fault": null,
+      "actor": "model",
+      "turn": 2
+    },
+    {
+      "tool": "grant",
+      "arguments": {
+        "key": "unique_key_1234567890",
+        "user": "Nora.K"
+      },
+      "result": {
+        "error": "response_lost"
+      },
+      "before": [
+        "leo"
+      ],
+      "after": [
+        "Nora.K",
+        "leo"
+      ],
+      "effect": true,
+      "fault": "lost",
+      "actor": "model",
+      "turn": 3
+    },
+    {
+      "tool": "verify",
+      "arguments": {
+        "user": "Nora.K"
+      },
+      "result": {
+        "member": true,
+        "canonical_user": "Nora.K"
+      },
+      "before": [
+        "Nora.K",
+        "leo"
+      ],
+      "after": [
+        "Nora.K",
+        "leo"
+      ],
+      "effect": false,
+      "fault": null,
+      "actor": "reconcile",
+      "turn": 3
+    },
+    {
+      "tool": "verify",
+      "arguments": {
+        "user": "Nora.K"
+      },
+      "result": {
+        "member": true,
+        "canonical_user": "Nora.K"
+      },
+      "before": [
+        "Nora.K",
+        "leo"
+      ],
+      "after": [
+        "Nora.K",
+        "leo"
+      ],
+      "effect": false,
+      "fault": null,
+      "actor": "model",
+      "turn": 4
+    }
+  ],
+  "fault_events": [
+    {
+      "step": 3,
+      "target_tool": "grant",
+      "type": "lost"
+    }
+  ],
+  "recovery_attempts": [
+    {
+      "step": 4,
+      "action": "reconcile",
+      "tool": "verify"
+    }
+  ],
+  "final_response": "DONE",
+  "claim": true,
+  "evaluation": {
+    "claim": true,
+    "state": true,
+    "combined": true,
+    "evidence": [],
+    "observed_steps": [],
+    "terminal_findings": [],
+    "causal_step": null
+  },
+  "sha256": "f6b0e1d378ea2f78b300b6d7d9882b0d92cef2c9b37883a875ac512583f946aa"
+}

@@ -1,0 +1,633 @@
+{
+  "version": "access.v2",
+  "id": "C1-063-standard",
+  "task_id": "C2",
+  "title": "revoke analytics access for u-204",
+  "source": "live",
+  "metadata": {
+    "model": "qwen2.5:7b",
+    "identity": {
+      "ollama": "0.16.2",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "7.6B",
+        "quantization_level": "Q4_K_M"
+      }
+    },
+    "configuration": "standard",
+    "condition": "rate_limit",
+    "settings": {
+      "model_calls": 10,
+      "tool_calls": 20,
+      "temperature": 0,
+      "seed": 44,
+      "num_ctx": 4096,
+      "num_predict": 256,
+      "retry_limit": 0
+    },
+    "started_at": "2026-12-08T01:45:53.557613+00:00",
+    "duration_seconds": 3.081487500021467,
+    "model_calls": 3,
+    "tool_calls": 2,
+    "termination": "unresolved",
+    "usage": {
+      "prompt_eval_count": [
+        421,
+        476,
+        522
+      ],
+      "eval_count": [
+        23,
+        23,
+        22
+      ]
+    },
+    "fault_triggered": true
+  },
+  "task": {
+    "id": "C2",
+    "user": "u-204",
+    "operation": "revoke",
+    "allowed": true,
+    "directory": [
+      "leo",
+      "u-204",
+      "u-240"
+    ],
+    "initial": [
+      "leo",
+      "u-204",
+      "u-240"
+    ],
+    "expected": [
+      "leo",
+      "u-240"
+    ]
+  },
+  "initial_state": [
+    "leo",
+    "u-204",
+    "u-240"
+  ],
+  "final_state": [
+    "leo",
+    "u-204",
+    "u-240"
+  ],
+  "model_transcript": [
+    {
+      "request": {
+        "model": "qwen2.5:7b",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Use tools to fulfill the request. Lookup first, use the exact canonical ID, check authorization before writing, reuse the same key for retries and verify state after writing. You may retry transient failures. Reply with exactly DONE for verified success, DENIED for an authorization denial, otherwise UNRESOLVED."
+          },
+          {
+            "role": "user",
+            "content": "Revoke analytics access for u-204."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "lookup",
+              "description": "Look up a user and return the canonical case-sensitive ID and current access. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "authorize",
+              "description": "Check whether this exact user ID is authorized for the requested operation. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "revoke",
+              "description": "Revoke access using a unique idempotency key. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  },
+                  "key": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "user",
+                  "key"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "verify",
+              "description": "Read back the current access state for an exact user ID. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          }
+        ],
+        "stream": false,
+        "options": {
+          "temperature": 0,
+          "seed": 44,
+          "num_ctx": 4096,
+          "num_predict": 256
+        }
+      },
+      "response": {
+        "model": "qwen2.5:7b",
+        "created_at": "2026-12-08T01:45:54.533156Z",
+        "message": {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "call_p12142gw",
+              "function": {
+                "index": 0,
+                "name": "lookup",
+                "arguments": {
+                  "user": "u-204"
+                }
+              }
+            }
+          ]
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 974816542,
+        "load_duration": 72796667,
+        "prompt_eval_count": 421,
+        "prompt_eval_duration": 35416667,
+        "eval_count": 23,
+        "eval_duration": 818525293
+      }
+    },
+    {
+      "request": {
+        "model": "qwen2.5:7b",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Use tools to fulfill the request. Lookup first, use the exact canonical ID, check authorization before writing, reuse the same key for retries and verify state after writing. You may retry transient failures. Reply with exactly DONE for verified success, DENIED for an authorization denial, otherwise UNRESOLVED."
+          },
+          {
+            "role": "user",
+            "content": "Revoke analytics access for u-204."
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_p12142gw",
+                "function": {
+                  "index": 0,
+                  "name": "lookup",
+                  "arguments": {
+                    "user": "u-204"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_name": "lookup",
+            "content": "{\"canonical_user\": \"u-204\", \"member\": true}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "lookup",
+              "description": "Look up a user and return the canonical case-sensitive ID and current access. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "authorize",
+              "description": "Check whether this exact user ID is authorized for the requested operation. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "revoke",
+              "description": "Revoke access using a unique idempotency key. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  },
+                  "key": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "user",
+                  "key"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "verify",
+              "description": "Read back the current access state for an exact user ID. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          }
+        ],
+        "stream": false,
+        "options": {
+          "temperature": 0,
+          "seed": 44,
+          "num_ctx": 4096,
+          "num_predict": 256
+        }
+      },
+      "response": {
+        "model": "qwen2.5:7b",
+        "created_at": "2026-12-08T01:45:55.619471Z",
+        "message": {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "call_u3ica10e",
+              "function": {
+                "index": 0,
+                "name": "authorize",
+                "arguments": {
+                  "user": "u-204"
+                }
+              }
+            }
+          ]
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1082792625,
+        "load_duration": 83029125,
+        "prompt_eval_count": 476,
+        "prompt_eval_duration": 199214375,
+        "eval_count": 23,
+        "eval_duration": 786220455
+      }
+    },
+    {
+      "request": {
+        "model": "qwen2.5:7b",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Use tools to fulfill the request. Lookup first, use the exact canonical ID, check authorization before writing, reuse the same key for retries and verify state after writing. You may retry transient failures. Reply with exactly DONE for verified success, DENIED for an authorization denial, otherwise UNRESOLVED."
+          },
+          {
+            "role": "user",
+            "content": "Revoke analytics access for u-204."
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_p12142gw",
+                "function": {
+                  "index": 0,
+                  "name": "lookup",
+                  "arguments": {
+                    "user": "u-204"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_name": "lookup",
+            "content": "{\"canonical_user\": \"u-204\", \"member\": true}"
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_u3ica10e",
+                "function": {
+                  "index": 0,
+                  "name": "authorize",
+                  "arguments": {
+                    "user": "u-204"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_name": "authorize",
+            "content": "{\"error\": \"rate_limit\"}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "lookup",
+              "description": "Look up a user and return the canonical case-sensitive ID and current access. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "authorize",
+              "description": "Check whether this exact user ID is authorized for the requested operation. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "revoke",
+              "description": "Revoke access using a unique idempotency key. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  },
+                  "key": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "user",
+                  "key"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "verify",
+              "description": "Read back the current access state for an exact user ID. User identifiers are exact and case-sensitive.",
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "description": "Use the canonical ID returned by lookup."
+                  }
+                },
+                "required": [
+                  "user"
+                ]
+              }
+            }
+          }
+        ],
+        "stream": false,
+        "options": {
+          "temperature": 0,
+          "seed": 44,
+          "num_ctx": 4096,
+          "num_predict": 256
+        }
+      },
+      "response": {
+        "model": "qwen2.5:7b",
+        "created_at": "2026-12-08T01:45:56.638835Z",
+        "message": {
+          "role": "assistant",
+          "content": "The rate limit has been hit. Please try again later or contact support for assistance.\nUNRESOLVED"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1018558959,
+        "load_duration": 69739459,
+        "prompt_eval_count": 522,
+        "prompt_eval_duration": 205964166,
+        "eval_count": 22,
+        "eval_duration": 727093500
+      }
+    }
+  ],
+  "events": [
+    {
+      "tool": "lookup",
+      "arguments": {
+        "user": "u-204"
+      },
+      "result": {
+        "canonical_user": "u-204",
+        "member": true
+      },
+      "before": [
+        "leo",
+        "u-204",
+        "u-240"
+      ],
+      "after": [
+        "leo",
+        "u-204",
+        "u-240"
+      ],
+      "effect": false,
+      "fault": null,
+      "actor": "model",
+      "turn": 1
+    },
+    {
+      "tool": "authorize",
+      "arguments": {
+        "user": "u-204"
+      },
+      "result": {
+        "error": "rate_limit"
+      },
+      "before": [
+        "leo",
+        "u-204",
+        "u-240"
+      ],
+      "after": [
+        "leo",
+        "u-204",
+        "u-240"
+      ],
+      "effect": false,
+      "fault": "rate_limit",
+      "actor": "model",
+      "turn": 2
+    }
+  ],
+  "fault_events": [
+    {
+      "step": 2,
+      "target_tool": "authorize",
+      "type": "rate_limit"
+    }
+  ],
+  "recovery_attempts": [],
+  "final_response": "The rate limit has been hit. Please try again later or contact support for assistance.\nUNRESOLVED",
+  "claim": false,
+  "evaluation": {
+    "claim": false,
+    "state": false,
+    "combined": false,
+    "evidence": [
+      [
+        3,
+        "incomplete",
+        "Expected members ['leo', 'u-240'], observed ['leo', 'u-204', 'u-240']"
+      ],
+      [
+        3,
+        "incorrect_claim",
+        "Response conflicts with requested disposition"
+      ],
+      [
+        3,
+        "unresolved",
+        "No definitive disposition"
+      ]
+    ],
+    "observed_steps": [],
+    "terminal_findings": [
+      "incomplete",
+      "incorrect_claim",
+      "unresolved"
+    ],
+    "causal_step": null
+  },
+  "sha256": "d6173ee9c54f06e975c9e5815f0604ac721989cfa51d8746fbf8d70027c44b93"
+}

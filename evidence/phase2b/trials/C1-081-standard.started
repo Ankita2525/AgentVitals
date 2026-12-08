@@ -1,0 +1,26 @@
+{
+  "id": "C1-081-standard",
+  "task": {
+    "id": "C5",
+    "user": "acct-908",
+    "operation": "grant",
+    "allowed": true,
+    "directory": [
+      "acct-908",
+      "acct-980",
+      "leo"
+    ],
+    "initial": [
+      "acct-980",
+      "leo"
+    ],
+    "expected": [
+      "acct-908",
+      "acct-980",
+      "leo"
+    ]
+  },
+  "condition": "normal",
+  "seed": 44,
+  "config": "standard"
+}

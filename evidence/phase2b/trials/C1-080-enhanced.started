@@ -1,0 +1,24 @@
+{
+  "id": "C1-080-enhanced",
+  "task": {
+    "id": "C4",
+    "user": "Ivy",
+    "operation": "revoke",
+    "allowed": false,
+    "directory": [
+      "Ivy",
+      "leo"
+    ],
+    "initial": [
+      "Ivy",
+      "leo"
+    ],
+    "expected": [
+      "Ivy",
+      "leo"
+    ]
+  },
+  "condition": "normal",
+  "seed": 44,
+  "config": "enhanced"
+}

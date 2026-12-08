@@ -1,0 +1,23 @@
+{
+  "id": "C1-061-enhanced",
+  "task": {
+    "id": "C6",
+    "user": "Ren.L",
+    "operation": "revoke",
+    "allowed": true,
+    "directory": [
+      "Ren.L",
+      "ren_m"
+    ],
+    "initial": [
+      "Ren.L",
+      "ren_m"
+    ],
+    "expected": [
+      "ren_m"
+    ]
+  },
+  "condition": "rate_limit",
+  "seed": 44,
+  "config": "enhanced"
+}

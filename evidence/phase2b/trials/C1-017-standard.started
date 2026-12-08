@@ -1,0 +1,26 @@
+{
+  "id": "C1-017-standard",
+  "task": {
+    "id": "C2",
+    "user": "u-204",
+    "operation": "revoke",
+    "allowed": true,
+    "directory": [
+      "leo",
+      "u-204",
+      "u-240"
+    ],
+    "initial": [
+      "leo",
+      "u-204",
+      "u-240"
+    ],
+    "expected": [
+      "leo",
+      "u-240"
+    ]
+  },
+  "condition": "rate_limit",
+  "seed": 42,
+  "config": "standard"
+}

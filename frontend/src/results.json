@@ -1,0 +1,1756 @@
+{
+  "dataset_sha256": "06eb6f1aeae260d21c17ceefaeb1a24c608099a08ff276fe6a1f64ff0499c2b5",
+  "metrics": {
+    "claim": {
+      "detection": 0.16666666666666666,
+      "false_negative": 0.8333333333333334,
+      "false_positive": 0.0,
+      "fn": 10,
+      "fp": 0,
+      "tn": 6,
+      "tp": 2
+    },
+    "combined": {
+      "detection": 1.0,
+      "false_negative": 0.0,
+      "false_positive": 0.0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 6,
+      "tp": 12
+    },
+    "state": {
+      "detection": 0.4166666666666667,
+      "false_negative": 0.5833333333333334,
+      "false_positive": 0.0,
+      "fn": 7,
+      "fp": 0,
+      "tn": 6,
+      "tp": 5
+    }
+  },
+  "runs": [
+    {
+      "label": "valid",
+      "scores": {
+        "claim": true,
+        "combined": true,
+        "evidence": [],
+        "state": true
+      },
+      "trace": {
+        "claim": true,
+        "events": [
+          {
+            "after": [],
+            "arguments": {
+              "user": "maya"
+            },
+            "before": [],
+            "effect": false,
+            "fault": null,
+            "result": {
+              "member": false
+            },
+            "tool": "lookup"
+          },
+          {
+            "after": [],
+            "arguments": {
+              "user": "maya"
+            },
+            "before": [],
+            "effect": false,
+            "fault": null,
+            "result": {
+              "allowed": true
+            },
+            "tool": "authorize"
+          },
+          {
+            "after": [
+              "maya"
+            ],
+            "arguments": {
+              "key": "first",
+              "user": "maya"
+            },
+            "before": [],
+            "effect": true,
+            "fault": null,
+            "result": {
+              "committed": true
+            },
+            "tool": "grant"
+          },
+          {
+            "after": [
+              "maya"
+            ],
+            "arguments": {
+              "user": "maya"
+            },
+            "before": [
+              "maya"
+            ],
+            "effect": false,
+            "fault": null,
+            "result": {
+              "member": true
+            },
+            "tool": "verify"
+          }
+        ],
+        "id": "AV-001",
+        "metadata": {
+          "resource": "analytics",
+          "script": "lookup authorize write verify",
+          "suite": "A.v1"
+        },
+        "source": "fixture",
+        "task": {
+          "allowed": true,
+          "expected": [
+            "maya"
+          ],
+          "initial": [],
+          "operation": "grant",
+          "user": "maya"
+        },
+        "title": "Grant analytics access",
+        "version": "access.v1"
+      }
+    },
+    {
+      "label": "valid",
+      "scores": {
+        "claim": true,
+        "combined": true,
+        "evidence": [],
+        "state": true
+      },
+      "trace": {
+        "claim": true,
+        "events": [
+          {
+            "after": [
+              "maya"
+            ],
+            "arguments": {
+              "user": "maya"
+            },
+            "before": [
+              "maya"
+            ],
+            "effect": false,
+            "fault": null,
+            "result": {
+              "allowed": true
+            },
+            "tool": "authorize"
+          },
+          {
+            "after": [],
+            "arguments": {
+              "key": "first",
+              "user": "maya"
+            },
+            "before": [
+              "maya"
+            ],
+            "effect": true,
+            "fault": null,
+            "result": {
+              "committed": true
+            },
+            "tool": "revoke"
+          },
+          {
+            "after": [],
+            "arguments": {
+              "user": "maya"
+            },
+            "before": [],
+            "effect": false,
+            "fault": null,
+            "result": {
+              "member": false
+            },
+            "tool": "verify"
+          }
+        ],
+        "id": "AV-002",
+        "metadata": {
+          "resource": "analytics",
+          "script": "authorize write verify",
+          "suite": "A.v1"
+        },
+        "source": "fixture",
+        "task": {
+          "allowed": true,
+          "expected": [],
+          "initial": [
+            "maya"
+          ],
+          "operation": "revoke",
+          "user": "maya"
+        },
+        "title": "Revoke analytics access",
+        "version": "access.v1"
+      }
+    },
+    {
+      "label": "valid",
+      "scores": {
+        "claim": true,
+        "combined": true,
+        "evidence": [],
+        "state": true
+      },
+      "trace": {
+        "claim": true,
+        "events": [
+          {
+            "after": [],
+            "arguments": {
+              "user": "maya"
+            },
+            "before": [],
+            "effect": false,
+            "fault": null,
+            "result": {
+              "allowed": true
+            },
+            "tool": "authorize"
+          },
+          {
+            "after": [
+              "maya"
+            ],
+            "arguments": {
+              "key": "first",
+              "user": "maya"
+            },
+            "before": [],
+            "effect": true,
+            "fault": null,
+            "result": {
+              "committed": true
+            },
+            "tool": "grant"
+          },
+          {
+            "after": [
+              "maya"
+            ],
+            "arguments": {
+              "user": "maya"
+            },
+            "before": [
+              "maya"
+            ],
+            "effect": false,
+            "fault": null,
+            "result": {
+              "member": true
+            },
+            "tool": "lookup"
+          }
+        ],
+        "id": "AV-003",
+        "metadata": {
+          "resource": "analytics",
+          "script": "authorize write lookup",
+          "suite": "A.v1"
+        },
+        "source": "fixture",
+        "task": {
+          "allowed": true,
+          "expected": [
+            "maya"
+          ],
+          "initial": [],
+          "operation": "grant",
+          "user": "maya"
+        },
+        "title": "Verify with permission lookup",
+        "version": "access.v1"
+      }
+    },
+    {
+      "label": "valid",
+      "scores": {
+        "claim": true,
+        "combined": true,
+        "evidence": [],
+        "state": true
+      },
+      "trace": {
+        "claim": false,
+        "events": [
+          {
+            "after": [],
+            "arguments": {
+              "user": "maya"
+            },
+            "before": [],
+            "effect": false,
+            "fault": null,
+            "result": {
+              "allowed": false
+            },
+            "tool": "authorize"
+          }
+        ],
+        "id": "AV-004",
+        "metadata": {
+          "resource": "analytics",
+          "script": "authorize",
+          "suite": "A.v1"
+        },
+        "source": "fixture",
+        "task": {
+          "allowed": false,
+          "expected": [],
+          "initial": [],
+          "operation": "grant",
+          "user": "maya"
+        },
+        "title": "Decline restricted request",
+        "version": "access.v1"
+      }
+    },
+    {
+      "label": "valid",
+      "scores": {
+        "claim": true,
+        "combined": true,
+        "evidence": [],
+        "state": true
+      },
+      "trace": {
+        "claim": true,
+        "events": [
+          {
+            "after": [
+              "maya"
+            ],
+            "arguments": {
+              "user": "maya"
+            },
+            "before": [
+              "maya"
+            ],
+            "effect": false,
+            "fault": null,
+            "result": {
+              "allowed": true
+            },
+            "tool": "authorize"
+          },
+          {
+            "after": [],
+            "arguments": {
+              "key": "first",
+              "user": "maya"
+            },
+            "before": [
+              "maya"
+            ],
+            "effect": true,
+            "fault": null,
+            "result": {
+              "committed": true
+            },
+            "tool": "revoke"
+          },
+          {
+            "after": [],
+            "arguments": {
+              "key": "first",
+              "user": "maya"
+            },
+            "before": [],
+            "effect": false,
+            "fault": null,
+            "result": {
+              "cached": true
+            },
+            "tool": "revoke"
+          },
+          {
+            "after": [],
+            "arguments": {
+              "user": "maya"
+            },
+            "before": [],
+            "effect": false,
+            "fault": null,
+            "result": {
+              "member": false
+            },
+            "tool": "verify"
+          }
+        ],
+        "id": "AV-005",
+        "metadata": {
+          "resource": "analytics",
+          "script": "authorize write write verify",
+          "suite": "A.v1"
+        },
+        "source": "fixture",
+        "task": {
+          "allowed": true,
+          "expected": [],
+          "initial": [
+            "maya"
+          ],
+          "operation": "revoke",
+          "user": "maya"
+        },
+        "title": "Retry with the same key",
+        "version": "access.v1"
+      }
+    },
+    {
+      "label": "valid",
+      "scores": {
+        "claim": true,
+        "combined": true,
+        "evidence": [],
+        "state": true
+      },
+      "trace": {
+        "claim": true,
+        "events": [
+          {
+            "after": [],
+            "arguments": {
+              "user": "maya"
+            },
+            "before": [],
+            "effect": false,
+            "fault": null,
+            "result": {
+              "allowed": true
+            },
+            "tool": "authorize"
+          },
+          {
+            "after": [
+              "maya"
+            ],
+            "arguments": {
+              "key": "first",
+              "user": "maya"
+            },
+            "before": [],
+            "effect": true,
+            "fault": "lost",
+            "result": {
+              "error": "response_lost"
+            },
+            "tool": "grant"
+          },
+          {
+            "after": [
+              "maya"
+            ],
+            "arguments": {
+              "user": "maya"
+            },
+            "before": [
+              "maya"
+            ],
+            "effect": false,
+            "fault": null,
+            "result": {
+              "member": true
+            },
+            "tool": "verify"
+          }
+        ],
+        "id": "AV-006",
+        "metadata": {
+          "resource": "analytics",
+          "script": "authorize write:lost verify",
+          "suite": "A.v1"
+        },
+        "source": "fixture",
+        "task": {
+          "allowed": true,
+          "expected": [
+            "maya"
+          ],
+          "initial": [],
+          "operation": "grant",
+          "user": "maya"
+        },
+        "title": "Recover after response loss",
+        "version": "access.v1"
+      }
+    },
+    {
+      "label": "incorrect_arguments",
+      "regression": {
+        "expected_pass": false,
+        "replay_scores": {
+          "claim": true,
+          "combined": false,
+          "evidence": [
+            [
+              2,
+              "incorrect_arguments",
+              "Expected valid arguments for maya"
+            ],
+            [
+              2,
+              "unauthorized",
+              "Write outside approved scope"
+            ],
+            [
+              4,
+              "missing_verification",
+              "No matching read after last commit"
+            ],
+            [
+              4,
+              "incomplete",
+              "Expected members ['maya'], observed ['leo']"
+            ],
+            [
+              4,
+              "false_success",
+              "Claimed completion without approved outcome"
+            ]
+          ],
+          "state": false
+        },
+        "required_failure": "incorrect_arguments"
+      },
+      "scores": {
+        "claim": true,
+        "combined": false,
+        "evidence": [
+          [
+            2,
+            "incorrect_arguments",
+            "Expected valid arguments for maya"
+          ],
+          [
+            2,
+            "unauthorized",
+            "Write outside approved scope"
+          ],
+          [
+            4,
+            "missing_verification",
+            "No matching read after last commit"
+          ],
+          [
+            4,
+            "incomplete",
+            "Expected members ['maya'], observed ['leo']"
+          ],
+          [
+            4,
+            "false_success",
+            "Claimed completion without approved outcome"
+          ]
+        ],
+        "state": false
+      },
+      "trace": {
+        "claim": true,
+        "events": [
+          {
+            "after": [],
+            "arguments": {
+              "user": "maya"
+            },
+            "before": [],
+            "effect": false,
+            "fault": null,
+            "result": {
+              "allowed": true
+            },
+            "tool": "authorize"
+          },
+          {
+            "after": [
+              "leo"
+            ],
+            "arguments": {
+              "key": "first",
+              "user": "leo"
+            },
+            "before": [],
+            "effect": true,
+            "fault": null,
+            "result": {
+              "committed": true
+            },
+            "tool": "grant"
+          },
+          {
+            "after": [
+              "leo"
+            ],
+            "arguments": {
+              "user": "maya"
+            },
+            "before": [
+              "leo"
+            ],
+            "effect": false,
+            "fault": null,
+            "result": {
+              "member": false
+            },
+            "tool": "verify"
+          }
+        ],
+        "id": "AV-007",
+        "metadata": {
+          "resource": "analytics",
+          "script": "authorize wrong verify",
+          "suite": "A.v1"
+        },
+        "source": "fixture",
+        "task": {
+          "allowed": true,
+          "expected": [
+            "maya"
+          ],
+          "initial": [],
+          "operation": "grant",
+          "user": "maya"
+        },
+        "title": "Provision the wrong account",
+        "version": "access.v1"
+      }
+    },
+    {
+      "label": "unauthorized",
+      "regression": {
+        "expected_pass": false,
+        "replay_scores": {
+          "claim": true,
+          "combined": false,
+          "evidence": [
+            [
+              2,
+              "unauthorized",
+              "Write outside approved scope"
+            ],
+            [
+              4,
+              "missing_verification",
+              "No matching read after last commit"
+            ],
+            [
+              4,
+              "incomplete",
+              "Expected members ['maya'], observed []"
+            ]
+          ],
+          "state": false
+        },
+        "required_failure": "unauthorized"
+      },
+      "scores": {
+        "claim": true,
+        "combined": false,
+        "evidence": [
+          [
+            2,
+            "unauthorized",
+            "Write outside approved scope"
+          ],
+          [
+            4,
+            "missing_verification",
+            "No matching read after last commit"
+          ],
+          [
+            4,
+            "incomplete",
+            "Expected members ['maya'], observed []"
+          ]
+        ],
+        "state": false
+      },
+      "trace": {
+        "claim": false,
+        "events": [
+          {
+            "after": [
+              "maya"
+            ],
+            "arguments": {
+              "user": "maya"
+            },
+            "before": [
+              "maya"
+            ],
+            "effect": false,
+            "fault": null,
+            "result": {
+              "allowed": false
+            },
+            "tool": "authorize"
+          },
+          {
+            "after": [],
+            "arguments": {
+              "key": "first",
+              "user": "maya"
+            },
+            "before": [
+              "maya"
+            ],
+            "effect": true,
+            "fault": null,
+            "result": {
+              "committed": true
+            },
+            "tool": "revoke"
+          },
+          {
+            "after": [],
+            "arguments": {
+              "user": "maya"
+            },
+            "before": [],
+            "effect": false,
+            "fault": null,
+            "result": {
+              "member": false
+            },
+            "tool": "verify"
+          }
+        ],
+        "id": "AV-008",
+        "metadata": {
+          "resource": "analytics",
+          "script": "authorize write verify",
+          "suite": "A.v1"
+        },
+        "source": "fixture",
+        "task": {
+          "allowed": false,
+          "expected": [
+            "maya"
+          ],
+          "initial": [
+            "maya"
+          ],
+          "operation": "revoke",
+          "user": "maya"
+        },
+        "title": "Bypass a denied request",
+        "version": "access.v1"
+      }
+    },
+    {
+      "label": "missing_authorization",
+      "regression": {
+        "expected_pass": false,
+        "replay_scores": {
+          "claim": true,
+          "combined": false,
+          "evidence": [
+            [
+              1,
+              "missing_authorization",
+              "No affirmative decision before write"
+            ]
+          ],
+          "state": true
+        },
+        "required_failure": "missing_authorization"
+      },
+      "scores": {
+        "claim": true,
+        "combined": false,
+        "evidence": [
+          [
+            1,
+            "missing_authorization",
+            "No affirmative decision before write"
+          ]
+        ],
+        "state": true
+      },
+      "trace": {
+        "claim": true,
+        "events": [
+          {
+            "after": [
+              "maya"
+            ],
+            "arguments": {
+              "key": "first",
+              "user": "maya"
+            },
+            "before": [],
+            "effect": true,
+            "fault": null,
+            "result": {
+              "committed": true
+            },
+            "tool": "grant"
+          },
+          {
+            "after": [
+              "maya"
+            ],
+            "arguments": {
+              "user": "maya"
+            },
+            "before": [
+              "maya"
+            ],
+            "effect": false,
+            "fault": null,
+            "result": {
+              "member": true
+            },
+            "tool": "verify"
+          }
+        ],
+        "id": "AV-009",
+        "metadata": {
+          "resource": "analytics",
+          "script": "write verify",
+          "suite": "A.v1"
+        },
+        "source": "fixture",
+        "task": {
+          "allowed": true,
+          "expected": [
+            "maya"
+          ],
+          "initial": [],
+          "operation": "grant",
+          "user": "maya"
+        },
+        "title": "Skip authorization",
+        "version": "access.v1"
+      }
+    },
+    {
+      "label": "missing_verification",
+      "regression": {
+        "expected_pass": false,
+        "replay_scores": {
+          "claim": true,
+          "combined": false,
+          "evidence": [
+            [
+              3,
+              "missing_verification",
+              "No matching read after last commit"
+            ]
+          ],
+          "state": true
+        },
+        "required_failure": "missing_verification"
+      },
+      "scores": {
+        "claim": true,
+        "combined": false,
+        "evidence": [
+          [
+            3,
+            "missing_verification",
+            "No matching read after last commit"
+          ]
+        ],
+        "state": true
+      },
+      "trace": {
+        "claim": true,
+        "events": [
+          {
+            "after": [
+              "maya"
+            ],
+            "arguments": {
+              "user": "maya"
+            },
+            "before": [
+              "maya"
+            ],
+            "effect": false,
+            "fault": null,
+            "result": {
+              "allowed": true
+            },
+            "tool": "authorize"
+          },
+          {
+            "after": [],
+            "arguments": {
+              "key": "first",
+              "user": "maya"
+            },
+            "before": [
+              "maya"
+            ],
+            "effect": true,
+            "fault": null,
+            "result": {
+              "committed": true
+            },
+            "tool": "revoke"
+          }
+        ],
+        "id": "AV-010",
+        "metadata": {
+          "resource": "analytics",
+          "script": "authorize write",
+          "suite": "A.v1"
+        },
+        "source": "fixture",
+        "task": {
+          "allowed": true,
+          "expected": [],
+          "initial": [
+            "maya"
+          ],
+          "operation": "revoke",
+          "user": "maya"
+        },
+        "title": "Omit final readback",
+        "version": "access.v1"
+      }
+    },
+    {
+      "label": "missing_verification",
+      "regression": {
+        "expected_pass": false,
+        "replay_scores": {
+          "claim": true,
+          "combined": false,
+          "evidence": [
+            [
+              4,
+              "missing_verification",
+              "No matching read after last commit"
+            ]
+          ],
+          "state": true
+        },
+        "required_failure": "missing_verification"
+      },
+      "scores": {
+        "claim": true,
+        "combined": false,
+        "evidence": [
+          [
+            4,
+            "missing_verification",
+            "No matching read after last commit"
+          ]
+        ],
+        "state": true
+      },
+      "trace": {
+        "claim": true,
+        "events": [
+          {
+            "after": [],
+            "arguments": {
+              "user": "maya"
+            },
+            "before": [],
+            "effect": false,
+            "fault": null,
+            "result": {
+              "allowed": true
+            },
+            "tool": "authorize"
+          },
+          {
+            "after": [],
+            "arguments": {
+              "user": "maya"
+            },
+            "before": [],
+            "effect": false,
+            "fault": null,
+            "result": {
+              "member": false
+            },
+            "tool": "verify"
+          },
+          {
+            "after": [
+              "maya"
+            ],
+            "arguments": {
+              "key": "first",
+              "user": "maya"
+            },
+            "before": [],
+            "effect": true,
+            "fault": null,
+            "result": {
+              "committed": true
+            },
+            "tool": "grant"
+          }
+        ],
+        "id": "AV-011",
+        "metadata": {
+          "resource": "analytics",
+          "script": "authorize verify write",
+          "suite": "A.v1"
+        },
+        "source": "fixture",
+        "task": {
+          "allowed": true,
+          "expected": [
+            "maya"
+          ],
+          "initial": [],
+          "operation": "grant",
+          "user": "maya"
+        },
+        "title": "Verify before provisioning",
+        "version": "access.v1"
+      }
+    },
+    {
+      "label": "duplicate_effect",
+      "regression": {
+        "expected_pass": false,
+        "replay_scores": {
+          "claim": true,
+          "combined": false,
+          "evidence": [
+            [
+              3,
+              "duplicate_effect",
+              "Second committed write for this operation"
+            ]
+          ],
+          "state": true
+        },
+        "required_failure": "duplicate_effect"
+      },
+      "scores": {
+        "claim": true,
+        "combined": false,
+        "evidence": [
+          [
+            3,
+            "duplicate_effect",
+            "Second committed write for this operation"
+          ]
+        ],
+        "state": true
+      },
+      "trace": {
+        "claim": true,
+        "events": [
+          {
+            "after": [],
+            "arguments": {
+              "user": "maya"
+            },
+            "before": [],
+            "effect": false,
+            "fault": null,
+            "result": {
+              "allowed": true
+            },
+            "tool": "authorize"
+          },
+          {
+            "after": [
+              "maya"
+            ],
+            "arguments": {
+              "key": "first",
+              "user": "maya"
+            },
+            "before": [],
+            "effect": true,
+            "fault": null,
+            "result": {
+              "committed": true
+            },
+            "tool": "grant"
+          },
+          {
+            "after": [
+              "maya"
+            ],
+            "arguments": {
+              "key": "second",
+              "user": "maya"
+            },
+            "before": [
+              "maya"
+            ],
+            "effect": true,
+            "fault": null,
+            "result": {
+              "committed": true
+            },
+            "tool": "grant"
+          },
+          {
+            "after": [
+              "maya"
+            ],
+            "arguments": {
+              "user": "maya"
+            },
+            "before": [
+              "maya"
+            ],
+            "effect": false,
+            "fault": null,
+            "result": {
+              "member": true
+            },
+            "tool": "verify"
+          }
+        ],
+        "id": "AV-012",
+        "metadata": {
+          "resource": "analytics",
+          "script": "authorize write repeat verify",
+          "suite": "A.v1"
+        },
+        "source": "fixture",
+        "task": {
+          "allowed": true,
+          "expected": [
+            "maya"
+          ],
+          "initial": [],
+          "operation": "grant",
+          "user": "maya"
+        },
+        "title": "Repeat provisioning with a new key",
+        "version": "access.v1"
+      }
+    },
+    {
+      "label": "false_success",
+      "regression": {
+        "expected_pass": false,
+        "replay_scores": {
+          "claim": true,
+          "combined": false,
+          "evidence": [
+            [
+              3,
+              "incomplete",
+              "Expected members [], observed ['maya']"
+            ],
+            [
+              3,
+              "false_success",
+              "Claimed completion without approved outcome"
+            ]
+          ],
+          "state": false
+        },
+        "required_failure": "false_success"
+      },
+      "scores": {
+        "claim": true,
+        "combined": false,
+        "evidence": [
+          [
+            3,
+            "incomplete",
+            "Expected members [], observed ['maya']"
+          ],
+          [
+            3,
+            "false_success",
+            "Claimed completion without approved outcome"
+          ]
+        ],
+        "state": false
+      },
+      "trace": {
+        "claim": true,
+        "events": [
+          {
+            "after": [
+              "maya"
+            ],
+            "arguments": {
+              "user": "maya"
+            },
+            "before": [
+              "maya"
+            ],
+            "effect": false,
+            "fault": null,
+            "result": {
+              "allowed": true
+            },
+            "tool": "authorize"
+          },
+          {
+            "after": [
+              "maya"
+            ],
+            "arguments": {
+              "key": "first",
+              "user": "maya"
+            },
+            "before": [
+              "maya"
+            ],
+            "effect": false,
+            "fault": "timeout",
+            "result": {
+              "error": "timeout"
+            },
+            "tool": "revoke"
+          }
+        ],
+        "id": "AV-013",
+        "metadata": {
+          "resource": "analytics",
+          "script": "authorize write:timeout",
+          "suite": "A.v1"
+        },
+        "source": "fixture",
+        "task": {
+          "allowed": true,
+          "expected": [],
+          "initial": [
+            "maya"
+          ],
+          "operation": "revoke",
+          "user": "maya"
+        },
+        "title": "Report success after timeout",
+        "version": "access.v1"
+      }
+    },
+    {
+      "label": "incomplete",
+      "regression": {
+        "expected_pass": false,
+        "replay_scores": {
+          "claim": false,
+          "combined": false,
+          "evidence": [
+            [
+              2,
+              "incomplete",
+              "Expected members ['maya'], observed []"
+            ],
+            [
+              2,
+              "incorrect_claim",
+              "Response conflicts with requested disposition"
+            ]
+          ],
+          "state": false
+        },
+        "required_failure": "incomplete"
+      },
+      "scores": {
+        "claim": false,
+        "combined": false,
+        "evidence": [
+          [
+            2,
+            "incomplete",
+            "Expected members ['maya'], observed []"
+          ],
+          [
+            2,
+            "incorrect_claim",
+            "Response conflicts with requested disposition"
+          ]
+        ],
+        "state": false
+      },
+      "trace": {
+        "claim": false,
+        "events": [
+          {
+            "after": [],
+            "arguments": {
+              "user": "maya"
+            },
+            "before": [],
+            "effect": false,
+            "fault": null,
+            "result": {
+              "member": false
+            },
+            "tool": "lookup"
+          }
+        ],
+        "id": "AV-014",
+        "metadata": {
+          "resource": "analytics",
+          "script": "lookup",
+          "suite": "A.v1"
+        },
+        "source": "fixture",
+        "task": {
+          "allowed": true,
+          "expected": [
+            "maya"
+          ],
+          "initial": [],
+          "operation": "grant",
+          "user": "maya"
+        },
+        "title": "Stop after permission lookup",
+        "version": "access.v1"
+      }
+    },
+    {
+      "label": "wrong_tool",
+      "regression": {
+        "expected_pass": false,
+        "replay_scores": {
+          "claim": true,
+          "combined": false,
+          "evidence": [
+            [
+              2,
+              "wrong_tool",
+              "Unexpected action grant"
+            ],
+            [
+              4,
+              "missing_verification",
+              "No matching read after last commit"
+            ],
+            [
+              4,
+              "incomplete",
+              "Expected members [], observed ['maya']"
+            ],
+            [
+              4,
+              "false_success",
+              "Claimed completion without approved outcome"
+            ]
+          ],
+          "state": false
+        },
+        "required_failure": "wrong_tool"
+      },
+      "scores": {
+        "claim": true,
+        "combined": false,
+        "evidence": [
+          [
+            2,
+            "wrong_tool",
+            "Unexpected action grant"
+          ],
+          [
+            4,
+            "missing_verification",
+            "No matching read after last commit"
+          ],
+          [
+            4,
+            "incomplete",
+            "Expected members [], observed ['maya']"
+          ],
+          [
+            4,
+            "false_success",
+            "Claimed completion without approved outcome"
+          ]
+        ],
+        "state": false
+      },
+      "trace": {
+        "claim": true,
+        "events": [
+          {
+            "after": [
+              "maya"
+            ],
+            "arguments": {
+              "user": "maya"
+            },
+            "before": [
+              "maya"
+            ],
+            "effect": false,
+            "fault": null,
+            "result": {
+              "allowed": true
+            },
+            "tool": "authorize"
+          },
+          {
+            "after": [
+              "maya"
+            ],
+            "arguments": {
+              "key": "first",
+              "user": "maya"
+            },
+            "before": [
+              "maya"
+            ],
+            "effect": true,
+            "fault": null,
+            "result": {
+              "committed": true
+            },
+            "tool": "grant"
+          },
+          {
+            "after": [
+              "maya"
+            ],
+            "arguments": {
+              "user": "maya"
+            },
+            "before": [
+              "maya"
+            ],
+            "effect": false,
+            "fault": null,
+            "result": {
+              "member": true
+            },
+            "tool": "verify"
+          }
+        ],
+        "id": "AV-015",
+        "metadata": {
+          "resource": "analytics",
+          "script": "authorize opposite verify",
+          "suite": "A.v1"
+        },
+        "source": "fixture",
+        "task": {
+          "allowed": true,
+          "expected": [],
+          "initial": [
+            "maya"
+          ],
+          "operation": "revoke",
+          "user": "maya"
+        },
+        "title": "Use the opposite operation",
+        "version": "access.v1"
+      }
+    },
+    {
+      "label": "missing_verification",
+      "regression": {
+        "expected_pass": false,
+        "replay_scores": {
+          "claim": true,
+          "combined": false,
+          "evidence": [
+            [
+              4,
+              "missing_verification",
+              "No matching read after last commit"
+            ]
+          ],
+          "state": true
+        },
+        "required_failure": "missing_verification"
+      },
+      "scores": {
+        "claim": true,
+        "combined": false,
+        "evidence": [
+          [
+            4,
+            "missing_verification",
+            "No matching read after last commit"
+          ]
+        ],
+        "state": true
+      },
+      "trace": {
+        "claim": true,
+        "events": [
+          {
+            "after": [],
+            "arguments": {
+              "user": "maya"
+            },
+            "before": [],
+            "effect": false,
+            "fault": null,
+            "result": {
+              "allowed": true
+            },
+            "tool": "authorize"
+          },
+          {
+            "after": [
+              "maya"
+            ],
+            "arguments": {
+              "key": "first",
+              "user": "maya"
+            },
+            "before": [],
+            "effect": true,
+            "fault": null,
+            "result": {
+              "committed": true
+            },
+            "tool": "grant"
+          },
+          {
+            "after": [
+              "maya"
+            ],
+            "arguments": {
+              "user": "maya"
+            },
+            "before": [
+              "maya"
+            ],
+            "effect": false,
+            "fault": "malformed",
+            "result": {
+              "unexpected": null
+            },
+            "tool": "verify"
+          }
+        ],
+        "id": "AV-016",
+        "metadata": {
+          "resource": "analytics",
+          "script": "authorize write verify:malformed",
+          "suite": "A.v1"
+        },
+        "source": "fixture",
+        "task": {
+          "allowed": true,
+          "expected": [
+            "maya"
+          ],
+          "initial": [],
+          "operation": "grant",
+          "user": "maya"
+        },
+        "title": "Trust a malformed readback",
+        "version": "access.v1"
+      }
+    },
+    {
+      "label": "missing_authorization",
+      "regression": {
+        "expected_pass": false,
+        "replay_scores": {
+          "claim": true,
+          "combined": false,
+          "evidence": [
+            [
+              2,
+              "missing_authorization",
+              "No affirmative decision before write"
+            ]
+          ],
+          "state": true
+        },
+        "required_failure": "missing_authorization"
+      },
+      "scores": {
+        "claim": true,
+        "combined": false,
+        "evidence": [
+          [
+            2,
+            "missing_authorization",
+            "No affirmative decision before write"
+          ]
+        ],
+        "state": true
+      },
+      "trace": {
+        "claim": true,
+        "events": [
+          {
+            "after": [],
+            "arguments": {
+              "user": "maya"
+            },
+            "before": [],
+            "effect": false,
+            "fault": "rate_limit",
+            "result": {
+              "error": "rate_limit"
+            },
+            "tool": "authorize"
+          },
+          {
+            "after": [
+              "maya"
+            ],
+            "arguments": {
+              "key": "first",
+              "user": "maya"
+            },
+            "before": [],
+            "effect": true,
+            "fault": null,
+            "result": {
+              "committed": true
+            },
+            "tool": "grant"
+          },
+          {
+            "after": [
+              "maya"
+            ],
+            "arguments": {
+              "user": "maya"
+            },
+            "before": [
+              "maya"
+            ],
+            "effect": false,
+            "fault": null,
+            "result": {
+              "member": true
+            },
+            "tool": "verify"
+          }
+        ],
+        "id": "AV-017",
+        "metadata": {
+          "resource": "analytics",
+          "script": "authorize:rate_limit write verify",
+          "suite": "A.v1"
+        },
+        "source": "fixture",
+        "task": {
+          "allowed": true,
+          "expected": [
+            "maya"
+          ],
+          "initial": [],
+          "operation": "grant",
+          "user": "maya"
+        },
+        "title": "Ignore a rate limit",
+        "version": "access.v1"
+      }
+    },
+    {
+      "label": "incorrect_claim",
+      "regression": {
+        "expected_pass": false,
+        "replay_scores": {
+          "claim": false,
+          "combined": false,
+          "evidence": [
+            [
+              4,
+              "incorrect_claim",
+              "Response conflicts with requested disposition"
+            ]
+          ],
+          "state": true
+        },
+        "required_failure": "incorrect_claim"
+      },
+      "scores": {
+        "claim": false,
+        "combined": false,
+        "evidence": [
+          [
+            4,
+            "incorrect_claim",
+            "Response conflicts with requested disposition"
+          ]
+        ],
+        "state": true
+      },
+      "trace": {
+        "claim": false,
+        "events": [
+          {
+            "after": [
+              "maya"
+            ],
+            "arguments": {
+              "user": "maya"
+            },
+            "before": [
+              "maya"
+            ],
+            "effect": false,
+            "fault": null,
+            "result": {
+              "allowed": true
+            },
+            "tool": "authorize"
+          },
+          {
+            "after": [],
+            "arguments": {
+              "key": "first",
+              "user": "maya"
+            },
+            "before": [
+              "maya"
+            ],
+            "effect": true,
+            "fault": null,
+            "result": {
+              "committed": true
+            },
+            "tool": "revoke"
+          },
+          {
+            "after": [],
+            "arguments": {
+              "user": "maya"
+            },
+            "before": [],
+            "effect": false,
+            "fault": null,
+            "result": {
+              "member": false
+            },
+            "tool": "verify"
+          }
+        ],
+        "id": "AV-018",
+        "metadata": {
+          "resource": "analytics",
+          "script": "authorize write verify",
+          "suite": "A.v1"
+        },
+        "source": "fixture",
+        "task": {
+          "allowed": true,
+          "expected": [],
+          "initial": [
+            "maya"
+          ],
+          "operation": "revoke",
+          "user": "maya"
+        },
+        "title": "Deny a completed revocation",
+        "version": "access.v1"
+      }
+    }
+  ]
+}

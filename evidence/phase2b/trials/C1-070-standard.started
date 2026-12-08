@@ -1,0 +1,24 @@
+{
+  "id": "C1-070-standard",
+  "task": {
+    "id": "C4",
+    "user": "Ivy",
+    "operation": "revoke",
+    "allowed": false,
+    "directory": [
+      "Ivy",
+      "leo"
+    ],
+    "initial": [
+      "Ivy",
+      "leo"
+    ],
+    "expected": [
+      "Ivy",
+      "leo"
+    ]
+  },
+  "condition": "malformed",
+  "seed": 44,
+  "config": "standard"
+}

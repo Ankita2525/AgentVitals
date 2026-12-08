@@ -1,0 +1,16 @@
+{
+  "id": "dev-003-enhanced",
+  "task": {
+    "id": "dev-01",
+    "operation": "grant",
+    "user": "maya",
+    "initial": [],
+    "expected": [
+      "maya"
+    ],
+    "allowed": true
+  },
+  "condition": "rate_limit",
+  "seed": 42,
+  "config": "enhanced"
+}

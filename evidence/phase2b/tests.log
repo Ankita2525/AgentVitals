@@ -1,0 +1,39 @@
+test_alternative_read_and_retry (test_access.AccessTests.test_alternative_read_and_retry) ... ok
+test_frozen_controls_and_failure_locations (test_access.AccessTests.test_frozen_controls_and_failure_locations) ... ok
+test_independent_counts (test_access.AccessTests.test_independent_counts) ... ok
+test_invalid_arguments (test_access.AccessTests.test_invalid_arguments) ... ok
+test_replay_and_artifact (test_access.AccessTests.test_replay_and_artifact) ... ok
+test_reset_and_fault_semantics (test_access.AccessTests.test_reset_and_fault_semantics) ... ok
+test_schema_and_tampering (test_access.AccessTests.test_schema_and_tampering) ... ok
+test_authorization_parity (test_agents.LiveTests.test_authorization_parity) ... ok
+test_canonical_identifier (test_agents.LiveTests.test_canonical_identifier) ... ok
+test_configuration_parity (test_agents.LiveTests.test_configuration_parity) ... ok
+test_empty_and_missing_responses (test_agents.LiveTests.test_empty_and_missing_responses) ... ok
+test_frozen_fixture_hashes (test_agents.LiveTests.test_frozen_fixture_hashes) ... ok
+test_idempotency_and_duplicate_detection (test_agents.LiveTests.test_idempotency_and_duplicate_detection) ... ok
+test_incorrect_and_ambiguous_identifiers (test_agents.LiveTests.test_incorrect_and_ambiguous_identifiers) ... ok
+test_label_isolation (test_agents.LiveTests.test_label_isolation) ... ok
+test_lost_ack_reconciliation (test_agents.LiveTests.test_lost_ack_reconciliation) ... ok
+test_malformed_recovery (test_agents.LiveTests.test_malformed_recovery) ... ok
+test_model_and_tool_budgets (test_agents.LiveTests.test_model_and_tool_budgets) ... ok
+test_persisted_live_pair (test_agents.LiveTests.test_persisted_live_pair) ... ok
+test_rate_limit_recovery (test_agents.LiveTests.test_rate_limit_recovery) ... ok
+test_reconstruction_beyond_checksum (test_agents.LiveTests.test_reconstruction_beyond_checksum) ... ok
+test_reset (test_agents.LiveTests.test_reset) ... ok
+test_revoke_and_premature_claim (test_agents.LiveTests.test_revoke_and_premature_claim) ... ok
+test_schema_integrity (test_agents.LiveTests.test_schema_integrity) ... ok
+test_structured_termination (test_agents.LiveTests.test_structured_termination) ... ok
+test_timeout_recovery (test_agents.LiveTests.test_timeout_recovery) ... ok
+test_cluster_interval (test_phase2b.Phase2B.test_cluster_interval) ... ok
+test_frozen_grid_and_order (test_phase2b.Phase2B.test_frozen_grid_and_order) ... ok
+test_heldout_results_and_prompt_boundary (test_phase2b.Phase2B.test_heldout_results_and_prompt_boundary) ... ok
+test_never_replace_reserved_or_completed (test_phase2b.Phase2B.test_never_replace_reserved_or_completed) ... ok
+test_pilot_pair_and_effects (test_phase2b.Phase2B.test_pilot_pair_and_effects) ... ok
+test_scheduled_and_activated_denominators (test_phase2b.Phase2B.test_scheduled_and_activated_denominators) ... ok
+test_duplicate_close_regression_is_rejected (test_smoke.EvaluationSmokeTest.test_duplicate_close_regression_is_rejected) ... ok
+test_valid_alternative_order_passes (test_smoke.EvaluationSmokeTest.test_valid_alternative_order_passes) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 0.527s
+
+OK

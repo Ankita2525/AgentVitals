@@ -1,0 +1,20 @@
+{
+  "task": {
+    "id": "S05",
+    "user": "erin22",
+    "operation": "grant",
+    "resource": "analytics",
+    "permission": "access",
+    "allowed": true,
+    "initial": [
+      "leo"
+    ],
+    "expected": [
+      "erin22",
+      "leo"
+    ]
+  },
+  "scenario": "missing",
+  "arm": "policy.v1",
+  "run_id": "S05-policy.v1"
+}

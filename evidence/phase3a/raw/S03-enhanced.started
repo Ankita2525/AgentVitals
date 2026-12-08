@@ -1,0 +1,19 @@
+{
+  "task": {
+    "id": "S03",
+    "user": "casey-4",
+    "operation": "grant",
+    "resource": "analytics",
+    "permission": "access",
+    "allowed": false,
+    "initial": [
+      "leo"
+    ],
+    "expected": [
+      "leo"
+    ]
+  },
+  "scenario": "normal",
+  "arm": "enhanced",
+  "run_id": "S03-enhanced"
+}

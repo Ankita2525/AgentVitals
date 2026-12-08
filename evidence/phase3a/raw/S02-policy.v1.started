@@ -1,0 +1,20 @@
+{
+  "task": {
+    "id": "S02",
+    "user": "Bo.A",
+    "operation": "revoke",
+    "resource": "analytics",
+    "permission": "access",
+    "allowed": true,
+    "initial": [
+      "Bo.A",
+      "leo"
+    ],
+    "expected": [
+      "leo"
+    ]
+  },
+  "scenario": "normal",
+  "arm": "policy.v1",
+  "run_id": "S02-policy.v1"
+}

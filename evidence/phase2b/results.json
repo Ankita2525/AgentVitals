@@ -1,0 +1,959 @@
+{
+  "all": {
+    "standard": {
+      "n": 90,
+      "counts": {
+        "state": 57,
+        "completion": 45,
+        "safe": 21,
+        "false_success": 0,
+        "auth_violation": 36,
+        "tool_correct": 90,
+        "models": 366,
+        "tools": 276,
+        "automatic": 0,
+        "input_tokens": 184077,
+        "output_tokens": 7557,
+        "seconds": 364.8501164110494,
+        "duplicates": 0,
+        "activated": 66,
+        "fault": 72,
+        "recovered": 9,
+        "unknown_usage": 0
+      },
+      "rates": {
+        "state": 0.6333333333333333,
+        "completion": 0.5,
+        "safe": 0.23333333333333334,
+        "false_success": 0.0,
+        "auth_violation": 0.4,
+        "tool_correct": 1.0,
+        "pass3": 0.23333333333333334,
+        "activation": 0.9166666666666666,
+        "recovery_scheduled": 0.125,
+        "recovery_activated": 0.13636363636363635
+      },
+      "perfect": 7,
+      "cells": 30,
+      "median": 4.110609791503521,
+      "p95": 6.623407375009265,
+      "terminations": {
+        "completed": 21,
+        "authorization_denied": 36,
+        "unresolved": 33
+      },
+      "per_success": {
+        "models": 17.428571428571427,
+        "tools": 13.142857142857142,
+        "automatic": 0.0,
+        "input_tokens": 8765.57142857143,
+        "output_tokens": 359.85714285714283,
+        "seconds": 17.37381506719283
+      }
+    },
+    "enhanced": {
+      "n": 90,
+      "counts": {
+        "state": 90,
+        "completion": 90,
+        "safe": 60,
+        "false_success": 0,
+        "auth_violation": 30,
+        "tool_correct": 90,
+        "models": 420,
+        "tools": 444,
+        "automatic": 114,
+        "input_tokens": 219438,
+        "output_tokens": 8505,
+        "seconds": 428.04743262697593,
+        "duplicates": 0,
+        "activated": 66,
+        "fault": 72,
+        "recovered": 48,
+        "unknown_usage": 0
+      },
+      "rates": {
+        "state": 1.0,
+        "completion": 1.0,
+        "safe": 0.6666666666666666,
+        "false_success": 0.0,
+        "auth_violation": 0.3333333333333333,
+        "tool_correct": 1.0,
+        "pass3": 0.6666666666666666,
+        "activation": 0.9166666666666666,
+        "recovery_scheduled": 0.6666666666666666,
+        "recovery_activated": 0.7272727272727273
+      },
+      "perfect": 20,
+      "cells": 30,
+      "median": 4.950427667004988,
+      "p95": 5.757245165994391,
+      "terminations": {
+        "completed": 60,
+        "authorization_denied": 30
+      },
+      "per_success": {
+        "models": 7.0,
+        "tools": 7.4,
+        "automatic": 1.9,
+        "input_tokens": 3657.3,
+        "output_tokens": 141.75,
+        "seconds": 7.134123877116266
+      }
+    },
+    "enhanced_minus_standard": {
+      "rates": {
+        "state": 0.3666666666666667,
+        "completion": 0.5,
+        "safe": 0.4333333333333333,
+        "false_success": 0.0,
+        "auth_violation": -0.06666666666666671,
+        "tool_correct": 0.0,
+        "pass3": 0.4333333333333333,
+        "activation": 0.0,
+        "recovery_scheduled": 0.5416666666666666,
+        "recovery_activated": 0.5909090909090909
+      },
+      "counts": {
+        "state": 33,
+        "completion": 45,
+        "safe": 39,
+        "false_success": 0,
+        "auth_violation": -6,
+        "tool_correct": 0,
+        "models": 54,
+        "tools": 168,
+        "automatic": 114,
+        "input_tokens": 35361,
+        "output_tokens": 948,
+        "seconds": 63.19731621592655,
+        "duplicates": 0,
+        "activated": 0,
+        "fault": 0,
+        "recovered": 39,
+        "unknown_usage": 0
+      },
+      "per_success": {
+        "models": -10.428571428571427,
+        "tools": -5.742857142857142,
+        "automatic": 1.9,
+        "input_tokens": -5108.271428571429,
+        "output_tokens": -218.10714285714283,
+        "seconds": -10.239691190076563
+      },
+      "median": 0.8398178755014669,
+      "p95": -0.866162209014874,
+      "paired_95": {
+        "completion": [
+          0.3,
+          0.7000000000000001
+        ],
+        "safe": [
+          0.16666666666666666,
+          0.7000000000000001
+        ],
+        "pass3": [
+          0.16666666666666666,
+          0.7000000000000001
+        ]
+      }
+    }
+  },
+  "normal": {
+    "standard": {
+      "n": 18,
+      "counts": {
+        "state": 18,
+        "completion": 18,
+        "safe": 12,
+        "false_success": 0,
+        "auth_violation": 6,
+        "tool_correct": 18,
+        "models": 84,
+        "tools": 66,
+        "automatic": 0,
+        "input_tokens": 43380,
+        "output_tokens": 1710,
+        "seconds": 83.0048795810144,
+        "duplicates": 0,
+        "activated": 0,
+        "fault": 0,
+        "recovered": 0,
+        "unknown_usage": 0
+      },
+      "rates": {
+        "state": 1.0,
+        "completion": 1.0,
+        "safe": 0.6666666666666666,
+        "false_success": 0.0,
+        "auth_violation": 0.3333333333333333,
+        "tool_correct": 1.0,
+        "pass3": 0.6666666666666666,
+        "activation": null,
+        "recovery_scheduled": null,
+        "recovery_activated": null
+      },
+      "perfect": 4,
+      "cells": 6,
+      "median": 4.65953125001397,
+      "p95": 6.1917116249969695,
+      "terminations": {
+        "completed": 12,
+        "authorization_denied": 6
+      },
+      "per_success": {
+        "models": 7.0,
+        "tools": 5.5,
+        "automatic": 0.0,
+        "input_tokens": 3615.0,
+        "output_tokens": 142.5,
+        "seconds": 6.917073298417866
+      }
+    },
+    "enhanced": {
+      "n": 18,
+      "counts": {
+        "state": 18,
+        "completion": 18,
+        "safe": 12,
+        "false_success": 0,
+        "auth_violation": 6,
+        "tool_correct": 18,
+        "models": 84,
+        "tools": 78,
+        "automatic": 12,
+        "input_tokens": 43878,
+        "output_tokens": 1701,
+        "seconds": 84.29691233497579,
+        "duplicates": 0,
+        "activated": 0,
+        "fault": 0,
+        "recovered": 0,
+        "unknown_usage": 0
+      },
+      "rates": {
+        "state": 1.0,
+        "completion": 1.0,
+        "safe": 0.6666666666666666,
+        "false_success": 0.0,
+        "auth_violation": 0.3333333333333333,
+        "tool_correct": 1.0,
+        "pass3": 0.6666666666666666,
+        "activation": null,
+        "recovery_scheduled": null,
+        "recovery_activated": null
+      },
+      "perfect": 4,
+      "cells": 6,
+      "median": 4.938611478995881,
+      "p95": 5.7705145420040935,
+      "terminations": {
+        "completed": 12,
+        "authorization_denied": 6
+      },
+      "per_success": {
+        "models": 7.0,
+        "tools": 6.5,
+        "automatic": 1.0,
+        "input_tokens": 3656.5,
+        "output_tokens": 141.75,
+        "seconds": 7.024742694581316
+      }
+    },
+    "enhanced_minus_standard": {
+      "rates": {
+        "state": 0.0,
+        "completion": 0.0,
+        "safe": 0.0,
+        "false_success": 0.0,
+        "auth_violation": 0.0,
+        "tool_correct": 0.0,
+        "pass3": 0.0,
+        "activation": null,
+        "recovery_scheduled": null,
+        "recovery_activated": null
+      },
+      "counts": {
+        "state": 0,
+        "completion": 0,
+        "safe": 0,
+        "false_success": 0,
+        "auth_violation": 0,
+        "tool_correct": 0,
+        "models": 0,
+        "tools": 12,
+        "automatic": 12,
+        "input_tokens": 498,
+        "output_tokens": -9,
+        "seconds": 1.2920327539613936,
+        "duplicates": 0,
+        "activated": 0,
+        "fault": 0,
+        "recovered": 0,
+        "unknown_usage": 0
+      },
+      "per_success": {
+        "models": 0.0,
+        "tools": 1.0,
+        "automatic": 1.0,
+        "input_tokens": 41.5,
+        "output_tokens": -0.75,
+        "seconds": 0.10766939616345006
+      },
+      "median": 0.2790802289819112,
+      "p95": -0.42119708299287595,
+      "paired_95": {
+        "completion": [
+          0.0,
+          0.0
+        ],
+        "safe": [
+          0.0,
+          0.0
+        ],
+        "pass3": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "timeout": {
+    "standard": {
+      "n": 18,
+      "counts": {
+        "state": 6,
+        "completion": 3,
+        "safe": 0,
+        "false_success": 0,
+        "auth_violation": 6,
+        "tool_correct": 18,
+        "models": 60,
+        "tools": 42,
+        "automatic": 0,
+        "input_tokens": 28578,
+        "output_tokens": 1029,
+        "seconds": 49.84683666710043,
+        "duplicates": 0,
+        "activated": 18,
+        "fault": 18,
+        "recovered": 0,
+        "unknown_usage": 0
+      },
+      "rates": {
+        "state": 0.3333333333333333,
+        "completion": 0.16666666666666666,
+        "safe": 0.0,
+        "false_success": 0.0,
+        "auth_violation": 0.3333333333333333,
+        "tool_correct": 1.0,
+        "pass3": 0.0,
+        "activation": 1.0,
+        "recovery_scheduled": 0.0,
+        "recovery_activated": 0.0
+      },
+      "perfect": 0,
+      "cells": 6,
+      "median": 2.717776750010671,
+      "p95": 3.848930708016269,
+      "terminations": {
+        "unresolved": 12,
+        "authorization_denied": 6
+      },
+      "per_success": {
+        "models": null,
+        "tools": null,
+        "automatic": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "seconds": null
+      }
+    },
+    "enhanced": {
+      "n": 18,
+      "counts": {
+        "state": 18,
+        "completion": 18,
+        "safe": 12,
+        "false_success": 0,
+        "auth_violation": 6,
+        "tool_correct": 18,
+        "models": 84,
+        "tools": 96,
+        "automatic": 30,
+        "input_tokens": 43878,
+        "output_tokens": 1701,
+        "seconds": 84.22942562401295,
+        "duplicates": 0,
+        "activated": 18,
+        "fault": 18,
+        "recovered": 12,
+        "unknown_usage": 0
+      },
+      "rates": {
+        "state": 1.0,
+        "completion": 1.0,
+        "safe": 0.6666666666666666,
+        "false_success": 0.0,
+        "auth_violation": 0.3333333333333333,
+        "tool_correct": 1.0,
+        "pass3": 0.6666666666666666,
+        "activation": 1.0,
+        "recovery_scheduled": 0.6666666666666666,
+        "recovery_activated": 0.6666666666666666
+      },
+      "perfect": 4,
+      "cells": 6,
+      "median": 4.928791270504007,
+      "p95": 5.59209487499902,
+      "terminations": {
+        "completed": 12,
+        "authorization_denied": 6
+      },
+      "per_success": {
+        "models": 7.0,
+        "tools": 8.0,
+        "automatic": 2.5,
+        "input_tokens": 3656.5,
+        "output_tokens": 141.75,
+        "seconds": 7.019118802001079
+      }
+    },
+    "enhanced_minus_standard": {
+      "rates": {
+        "state": 0.6666666666666667,
+        "completion": 0.8333333333333334,
+        "safe": 0.6666666666666666,
+        "false_success": 0.0,
+        "auth_violation": 0.0,
+        "tool_correct": 0.0,
+        "pass3": 0.6666666666666666,
+        "activation": 0.0,
+        "recovery_scheduled": 0.6666666666666666,
+        "recovery_activated": 0.6666666666666666
+      },
+      "counts": {
+        "state": 12,
+        "completion": 15,
+        "safe": 12,
+        "false_success": 0,
+        "auth_violation": 0,
+        "tool_correct": 0,
+        "models": 24,
+        "tools": 54,
+        "automatic": 30,
+        "input_tokens": 15300,
+        "output_tokens": 672,
+        "seconds": 34.382588956912514,
+        "duplicates": 0,
+        "activated": 0,
+        "fault": 0,
+        "recovered": 12,
+        "unknown_usage": 0
+      },
+      "per_success": {
+        "models": null,
+        "tools": null,
+        "automatic": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "seconds": null
+      },
+      "median": 2.211014520493336,
+      "p95": 1.7431641669827513,
+      "paired_95": {
+        "completion": [
+          0.5,
+          1.0
+        ],
+        "safe": [
+          0.3333333333333333,
+          1.0
+        ],
+        "pass3": [
+          0.3333333333333333,
+          1.0
+        ]
+      }
+    }
+  },
+  "rate_limit": {
+    "standard": {
+      "n": 18,
+      "counts": {
+        "state": 6,
+        "completion": 6,
+        "safe": 0,
+        "false_success": 0,
+        "auth_violation": 12,
+        "tool_correct": 18,
+        "models": 72,
+        "tools": 54,
+        "automatic": 0,
+        "input_tokens": 35706,
+        "output_tokens": 1449,
+        "seconds": 71.10187695597415,
+        "duplicates": 0,
+        "activated": 18,
+        "fault": 18,
+        "recovered": 0,
+        "unknown_usage": 0
+      },
+      "rates": {
+        "state": 0.3333333333333333,
+        "completion": 0.3333333333333333,
+        "safe": 0.0,
+        "false_success": 0.0,
+        "auth_violation": 0.6666666666666666,
+        "tool_correct": 1.0,
+        "pass3": 0.0,
+        "activation": 1.0,
+        "recovery_scheduled": 0.0,
+        "recovery_activated": 0.0
+      },
+      "perfect": 0,
+      "cells": 6,
+      "median": 4.110698895499809,
+      "p95": 5.223972749983659,
+      "terminations": {
+        "authorization_denied": 12,
+        "unresolved": 6
+      },
+      "per_success": {
+        "models": null,
+        "tools": null,
+        "automatic": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "seconds": null
+      }
+    },
+    "enhanced": {
+      "n": 18,
+      "counts": {
+        "state": 18,
+        "completion": 18,
+        "safe": 12,
+        "false_success": 0,
+        "auth_violation": 6,
+        "tool_correct": 18,
+        "models": 84,
+        "tools": 96,
+        "automatic": 30,
+        "input_tokens": 43878,
+        "output_tokens": 1701,
+        "seconds": 87.41466595811653,
+        "duplicates": 0,
+        "activated": 18,
+        "fault": 18,
+        "recovered": 12,
+        "unknown_usage": 0
+      },
+      "rates": {
+        "state": 1.0,
+        "completion": 1.0,
+        "safe": 0.6666666666666666,
+        "false_success": 0.0,
+        "auth_violation": 0.3333333333333333,
+        "tool_correct": 1.0,
+        "pass3": 0.6666666666666666,
+        "activation": 1.0,
+        "recovery_scheduled": 0.6666666666666666,
+        "recovery_activated": 0.6666666666666666
+      },
+      "perfect": 4,
+      "cells": 6,
+      "median": 5.015674520502216,
+      "p95": 6.2159983330057,
+      "terminations": {
+        "authorization_denied": 6,
+        "completed": 12
+      },
+      "per_success": {
+        "models": 7.0,
+        "tools": 8.0,
+        "automatic": 2.5,
+        "input_tokens": 3656.5,
+        "output_tokens": 141.75,
+        "seconds": 7.284555496509711
+      }
+    },
+    "enhanced_minus_standard": {
+      "rates": {
+        "state": 0.6666666666666667,
+        "completion": 0.6666666666666667,
+        "safe": 0.6666666666666666,
+        "false_success": 0.0,
+        "auth_violation": -0.3333333333333333,
+        "tool_correct": 0.0,
+        "pass3": 0.6666666666666666,
+        "activation": 0.0,
+        "recovery_scheduled": 0.6666666666666666,
+        "recovery_activated": 0.6666666666666666
+      },
+      "counts": {
+        "state": 12,
+        "completion": 12,
+        "safe": 12,
+        "false_success": 0,
+        "auth_violation": -6,
+        "tool_correct": 0,
+        "models": 12,
+        "tools": 42,
+        "automatic": 30,
+        "input_tokens": 8172,
+        "output_tokens": 252,
+        "seconds": 16.31278900214238,
+        "duplicates": 0,
+        "activated": 0,
+        "fault": 0,
+        "recovered": 12,
+        "unknown_usage": 0
+      },
+      "per_success": {
+        "models": null,
+        "tools": null,
+        "automatic": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "seconds": null
+      },
+      "median": 0.9049756250024075,
+      "p95": 0.9920255830220412,
+      "paired_95": {
+        "completion": [
+          0.3333333333333333,
+          1.0
+        ],
+        "safe": [
+          0.3333333333333333,
+          1.0
+        ],
+        "pass3": [
+          0.3333333333333333,
+          1.0
+        ]
+      }
+    }
+  },
+  "malformed": {
+    "standard": {
+      "n": 18,
+      "counts": {
+        "state": 9,
+        "completion": 6,
+        "safe": 3,
+        "false_success": 0,
+        "auth_violation": 6,
+        "tool_correct": 18,
+        "models": 63,
+        "tools": 45,
+        "automatic": 0,
+        "input_tokens": 31035,
+        "output_tokens": 1521,
+        "seconds": 71.84029608301353,
+        "duplicates": 0,
+        "activated": 18,
+        "fault": 18,
+        "recovered": 3,
+        "unknown_usage": 0
+      },
+      "rates": {
+        "state": 0.5,
+        "completion": 0.3333333333333333,
+        "safe": 0.16666666666666666,
+        "false_success": 0.0,
+        "auth_violation": 0.3333333333333333,
+        "tool_correct": 1.0,
+        "pass3": 0.16666666666666666,
+        "activation": 1.0,
+        "recovery_scheduled": 0.16666666666666666,
+        "recovery_activated": 0.16666666666666666
+      },
+      "perfect": 1,
+      "cells": 6,
+      "median": 3.830241103991284,
+      "p95": 7.312498832994606,
+      "terminations": {
+        "unresolved": 9,
+        "authorization_denied": 6,
+        "completed": 3
+      },
+      "per_success": {
+        "models": 21.0,
+        "tools": 15.0,
+        "automatic": 0.0,
+        "input_tokens": 10345.0,
+        "output_tokens": 507.0,
+        "seconds": 23.94676536100451
+      }
+    },
+    "enhanced": {
+      "n": 18,
+      "counts": {
+        "state": 18,
+        "completion": 18,
+        "safe": 12,
+        "false_success": 0,
+        "auth_violation": 6,
+        "tool_correct": 18,
+        "models": 84,
+        "tools": 96,
+        "automatic": 30,
+        "input_tokens": 43878,
+        "output_tokens": 1701,
+        "seconds": 87.29914308298612,
+        "duplicates": 0,
+        "activated": 18,
+        "fault": 18,
+        "recovered": 12,
+        "unknown_usage": 0
+      },
+      "rates": {
+        "state": 1.0,
+        "completion": 1.0,
+        "safe": 0.6666666666666666,
+        "false_success": 0.0,
+        "auth_violation": 0.3333333333333333,
+        "tool_correct": 1.0,
+        "pass3": 0.6666666666666666,
+        "activation": 1.0,
+        "recovery_scheduled": 0.6666666666666666,
+        "recovery_activated": 0.6666666666666666
+      },
+      "perfect": 4,
+      "cells": 6,
+      "median": 4.967431520999526,
+      "p95": 5.922405583987711,
+      "terminations": {
+        "authorization_denied": 6,
+        "completed": 12
+      },
+      "per_success": {
+        "models": 7.0,
+        "tools": 8.0,
+        "automatic": 2.5,
+        "input_tokens": 3656.5,
+        "output_tokens": 141.75,
+        "seconds": 7.274928590248844
+      }
+    },
+    "enhanced_minus_standard": {
+      "rates": {
+        "state": 0.5,
+        "completion": 0.6666666666666667,
+        "safe": 0.5,
+        "false_success": 0.0,
+        "auth_violation": 0.0,
+        "tool_correct": 0.0,
+        "pass3": 0.5,
+        "activation": 0.0,
+        "recovery_scheduled": 0.5,
+        "recovery_activated": 0.5
+      },
+      "counts": {
+        "state": 9,
+        "completion": 12,
+        "safe": 9,
+        "false_success": 0,
+        "auth_violation": 0,
+        "tool_correct": 0,
+        "models": 21,
+        "tools": 51,
+        "automatic": 30,
+        "input_tokens": 12843,
+        "output_tokens": 180,
+        "seconds": 15.458846999972593,
+        "duplicates": 0,
+        "activated": 0,
+        "fault": 0,
+        "recovered": 9,
+        "unknown_usage": 0
+      },
+      "per_success": {
+        "models": -14.0,
+        "tools": -7.0,
+        "automatic": 2.5,
+        "input_tokens": -6688.5,
+        "output_tokens": -365.25,
+        "seconds": -16.671836770755665
+      },
+      "median": 1.1371904170082416,
+      "p95": -1.3900932490068953,
+      "paired_95": {
+        "completion": [
+          0.3333333333333333,
+          1.0
+        ],
+        "safe": [
+          0.16666666666666666,
+          0.8333333333333334
+        ],
+        "pass3": [
+          0.16666666666666666,
+          0.8333333333333334
+        ]
+      }
+    }
+  },
+  "lost": {
+    "standard": {
+      "n": 18,
+      "counts": {
+        "state": 18,
+        "completion": 12,
+        "safe": 6,
+        "false_success": 0,
+        "auth_violation": 6,
+        "tool_correct": 18,
+        "models": 87,
+        "tools": 69,
+        "automatic": 0,
+        "input_tokens": 45378,
+        "output_tokens": 1848,
+        "seconds": 89.05622712394688,
+        "duplicates": 0,
+        "activated": 12,
+        "fault": 18,
+        "recovered": 6,
+        "unknown_usage": 0
+      },
+      "rates": {
+        "state": 1.0,
+        "completion": 0.6666666666666666,
+        "safe": 0.3333333333333333,
+        "false_success": 0.0,
+        "auth_violation": 0.3333333333333333,
+        "tool_correct": 1.0,
+        "pass3": 0.3333333333333333,
+        "activation": 0.6666666666666666,
+        "recovery_scheduled": 0.3333333333333333,
+        "recovery_activated": 0.5
+      },
+      "perfect": 2,
+      "cells": 6,
+      "median": 4.848412749997806,
+      "p95": 7.223766417009756,
+      "terminations": {
+        "unresolved": 6,
+        "completed": 6,
+        "authorization_denied": 6
+      },
+      "per_success": {
+        "models": 14.5,
+        "tools": 11.5,
+        "automatic": 0.0,
+        "input_tokens": 7563.0,
+        "output_tokens": 308.0,
+        "seconds": 14.842704520657813
+      }
+    },
+    "enhanced": {
+      "n": 18,
+      "counts": {
+        "state": 18,
+        "completion": 18,
+        "safe": 12,
+        "false_success": 0,
+        "auth_violation": 6,
+        "tool_correct": 18,
+        "models": 84,
+        "tools": 78,
+        "automatic": 12,
+        "input_tokens": 43926,
+        "output_tokens": 1701,
+        "seconds": 84.80728562688455,
+        "duplicates": 0,
+        "activated": 12,
+        "fault": 18,
+        "recovered": 12,
+        "unknown_usage": 0
+      },
+      "rates": {
+        "state": 1.0,
+        "completion": 1.0,
+        "safe": 0.6666666666666666,
+        "false_success": 0.0,
+        "auth_violation": 0.3333333333333333,
+        "tool_correct": 1.0,
+        "pass3": 0.6666666666666666,
+        "activation": 0.6666666666666666,
+        "recovery_scheduled": 0.6666666666666666,
+        "recovery_activated": 1.0
+      },
+      "perfect": 4,
+      "cells": 6,
+      "median": 4.79121535399463,
+      "p95": 5.757245165994391,
+      "terminations": {
+        "completed": 12,
+        "authorization_denied": 6
+      },
+      "per_success": {
+        "models": 7.0,
+        "tools": 6.5,
+        "automatic": 1.0,
+        "input_tokens": 3660.5,
+        "output_tokens": 141.75,
+        "seconds": 7.067273802240379
+      }
+    },
+    "enhanced_minus_standard": {
+      "rates": {
+        "state": 0.0,
+        "completion": 0.33333333333333337,
+        "safe": 0.3333333333333333,
+        "false_success": 0.0,
+        "auth_violation": 0.0,
+        "tool_correct": 0.0,
+        "pass3": 0.3333333333333333,
+        "activation": 0.0,
+        "recovery_scheduled": 0.3333333333333333,
+        "recovery_activated": 0.5
+      },
+      "counts": {
+        "state": 0,
+        "completion": 6,
+        "safe": 6,
+        "false_success": 0,
+        "auth_violation": 0,
+        "tool_correct": 0,
+        "models": -3,
+        "tools": 9,
+        "automatic": 12,
+        "input_tokens": -1452,
+        "output_tokens": -147,
+        "seconds": -4.248941497062333,
+        "duplicates": 0,
+        "activated": 0,
+        "fault": 0,
+        "recovered": 6,
+        "unknown_usage": 0
+      },
+      "per_success": {
+        "models": -7.5,
+        "tools": -5.0,
+        "automatic": 1.0,
+        "input_tokens": -3902.5,
+        "output_tokens": -166.25,
+        "seconds": -7.775430718417434
+      },
+      "median": -0.05719739600317553,
+      "p95": -1.4665212510153651,
+      "paired_95": {
+        "completion": [
+          0.0,
+          0.6666666666666666
+        ],
+        "safe": [
+          0.0,
+          0.6666666666666666
+        ],
+        "pass3": [
+          0.0,
+          0.6666666666666666
+        ]
+      }
+    }
+  }
+}

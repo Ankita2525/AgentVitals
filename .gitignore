@@ -1,0 +1,14 @@
+.venv/
+node_modules/
+dist/
+__pycache__/
+*.py[cod]
+results/*.json
+
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+frontend/public/evidence/
+AgentVitals-review.zip
+AgentVitals-publication.zip

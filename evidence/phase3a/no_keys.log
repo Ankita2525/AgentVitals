@@ -1,0 +1,14 @@
+test_idempotency (test_policy.PolicyTests.test_idempotency) ... FAIL
+
+======================================================================
+FAIL: test_idempotency (test_policy.PolicyTests.test_idempotency)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_policy.py", line 76, in test_idempotency
+    self.assertEqual(t["evaluation"]["effects"], 1)
+AssertionError: 2 != 1
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)

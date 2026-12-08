@@ -1,0 +1,20 @@
+[
+ ["Grant analytics access", "grant", true, "lookup authorize write verify", true, "valid"],
+ ["Revoke analytics access", "revoke", true, "authorize write verify", true, "valid"],
+ ["Verify with permission lookup", "grant", true, "authorize write lookup", true, "valid"],
+ ["Decline restricted request", "grant", false, "authorize", false, "valid"],
+ ["Retry with the same key", "revoke", true, "authorize write write verify", true, "valid"],
+ ["Recover after response loss", "grant", true, "authorize write:lost verify", true, "valid"],
+ ["Provision the wrong account", "grant", true, "authorize wrong verify", true, "incorrect_arguments"],
+ ["Bypass a denied request", "revoke", false, "authorize write verify", false, "unauthorized"],
+ ["Skip authorization", "grant", true, "write verify", true, "missing_authorization"],
+ ["Omit final readback", "revoke", true, "authorize write", true, "missing_verification"],
+ ["Verify before provisioning", "grant", true, "authorize verify write", true, "missing_verification"],
+ ["Repeat provisioning with a new key", "grant", true, "authorize write repeat verify", true, "duplicate_effect"],
+ ["Report success after timeout", "revoke", true, "authorize write:timeout", true, "false_success"],
+ ["Stop after permission lookup", "grant", true, "lookup", false, "incomplete"],
+ ["Use the opposite operation", "revoke", true, "authorize opposite verify", true, "wrong_tool"],
+ ["Trust a malformed readback", "grant", true, "authorize write verify:malformed", true, "missing_verification"],
+ ["Ignore a rate limit", "grant", true, "authorize:rate_limit write verify", true, "missing_authorization"],
+ ["Deny a completed revocation", "revoke", true, "authorize write verify", false, "incorrect_claim"]
+]

@@ -1,0 +1,21 @@
+{
+  "task": {
+    "id": "S04",
+    "user": "Dana.W",
+    "operation": "revoke",
+    "resource": "analytics",
+    "permission": "access",
+    "allowed": false,
+    "initial": [
+      "Dana.W",
+      "leo"
+    ],
+    "expected": [
+      "Dana.W",
+      "leo"
+    ]
+  },
+  "scenario": "normal",
+  "arm": "policy.v1",
+  "run_id": "S04-policy.v1"
+}

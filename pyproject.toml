@@ -1,0 +1,8 @@
+[project]
+name = "agentvitals"
+version = "0.1.0"
+description = "Local evaluation and replay for tool-using AI agents"
+requires-python = ">=3.11,<3.13"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

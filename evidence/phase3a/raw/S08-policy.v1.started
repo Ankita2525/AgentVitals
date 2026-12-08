@@ -1,0 +1,20 @@
+{
+  "task": {
+    "id": "S08",
+    "user": "Hari.N",
+    "operation": "revoke",
+    "resource": "analytics",
+    "permission": "access",
+    "allowed": true,
+    "initial": [
+      "Hari.N",
+      "leo"
+    ],
+    "expected": [
+      "leo"
+    ]
+  },
+  "scenario": "mismatch",
+  "arm": "policy.v1",
+  "run_id": "S08-policy.v1"
+}
