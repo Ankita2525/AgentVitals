@@ -66,7 +66,7 @@ python regressions.py replay C1-002-enhanced
 python benchmark.py --replay /path/to/access.v1.json
 ```
 
-The local gate checks 57 Python tests, evidence hashes, metric recalculation and the frontend build. Authorization bypass, disabled idempotency and missing verification each triggered a failing regression check. GitHub-hosted CI execution is unverified. [Validation commands and logs](VALIDATION.md)
+The local gate checks 57 Python tests, evidence hashes, metric recalculation and the frontend build. Authorization bypass, disabled idempotency and missing verification each triggered a failing regression check. [GitHub Actions](https://github.com/Ankita2525/AgentVitals/actions/workflows/evaluation.yml) runs the same gate. [Validation commands and logs](VALIDATION.md)
 
 For optional live inference on a host with the cached model, run `OLLAMA_HOST=127.0.0.1:11434 OLLAMA_NO_CLOUD=1 ollama serve`, then `python provider.py` in another terminal. Offline reproduction only reads records.
 

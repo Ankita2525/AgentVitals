@@ -26,6 +26,6 @@ npm --prefix frontend ci
 bash ci.sh
 ```
 
-For the clean-copy verification, the npm install used `npm --prefix frontend ci --offline --no-fund --no-audit`. The gate ran the full Python suite, verified the published evidence, recalculated the archived metrics, generated browser data and built the frontend. GitHub-hosted CI remains unverified. No model calls, paid API charges, push or deployment occurred.
+For the clean-copy verification, the npm install used `npm --prefix frontend ci --offline --no-fund --no-audit`. The gate ran the full Python suite, verified the published evidence, recalculated the archived metrics, generated browser data and built the frontend. The [initial public GitHub Actions run](https://github.com/Ankita2525/AgentVitals/actions/runs/48024567059) passed the complete gate on Ubuntu, including 57 Python tests. Chrome also verified the public README and decoded the overview screenshot in a signed-out session. No model calls, paid API charges, push or deployment occurred.
 
 The [MIT license](LICENSE) was approved for project-owned code. [Third-party notes](THIRD-PARTY.md) document license findings and packaging scope.
