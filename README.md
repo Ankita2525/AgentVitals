@@ -1,5 +1,7 @@
 # AgentVitals
 
+**[Open the live demo](https://ankita2525.github.io/AgentVitals/)** · Recorded evidence loads directly in your browser.
+
 AgentVitals is a local evaluation workspace for tool-using AI agents. It detects failures that final-state checks can miss, including unauthorized write attempts, duplicate side effects and missing verification.
 
 In a paired benchmark with 180 executions across six tasks, the enhanced harness completed **90/90** requests and passed safety checks on **60/90**, compared with **21/90** safety passes for baseline. In a separate 20-execution follow-up, a deterministic authorization gate reduced observed unauthorized dispatches from **6 to 0**. Unsafe proposals stayed at six per arm.
