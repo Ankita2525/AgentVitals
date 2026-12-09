@@ -4,6 +4,14 @@
 
 AgentVitals is a local evaluation workspace for tool-using AI agents. It detects failures that final-state checks can miss, including unauthorized write attempts, duplicate side effects and missing verification.
 
+## Product Demo
+
+[![Watch the AgentVitals product demo](frontend/public/media/AgentVitals-Thumbnail.png)](https://ankita2525.github.io/AgentVitals/media/AgentVitals-LinkedIn-Demo-V2.mp4)
+
+**[Watch the captioned demo](https://ankita2525.github.io/AgentVitals/media/AgentVitals-LinkedIn-Demo-V2.mp4) · 1 minute 51 seconds.** Follow recorded agent traces, compare completion with safety, and see how authorization gates and replayable regressions work.
+
+Narration synthesized locally with [Kokoro-82M Heart](https://huggingface.co/hexgrad/Kokoro-82M) using the [Apache-2.0 MLX conversion](https://huggingface.co/mlx-community/Kokoro-82M-bf16).
+
 In a paired benchmark with 180 executions across six tasks, the enhanced harness completed **90/90** requests and passed safety checks on **60/90**, compared with **21/90** safety passes for baseline. In a separate 20-execution follow-up, a deterministic authorization gate reduced observed unauthorized dispatches from **6 to 0**. Unsafe proposals stayed at six per arm.
 
 ![AgentVitals overview with outcome and safety comparisons](screenshots/phase4/overview.png)
